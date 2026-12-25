@@ -39,16 +39,18 @@ video{display:block;width:100%;background:#000}
 .top h1{font-size:clamp(34px,5vw,72px);line-height:1.02;letter-spacing:-.04em;font-weight:700;max-width:24ch;padding:clamp(16px,4vh,44px) var(--pad) clamp(20px,4vh,40px);text-wrap:balance}
 .strip{flex:1;display:flex;min-height:300px}
 .strip a{flex:1;position:relative;overflow:hidden;transition:flex .6s cubic-bezier(.2,.8,.2,1)}
-.strip a:first-child{flex:2}.strip a:first-child video{object-position:72% 50%}
+.strip a:first-child{flex:2}
 .strip video{position:absolute;inset:0;height:100%;object-fit:cover}
+.strip a:first-child video{object-position:27.5% 50%}.strip a:nth-child(2) video{object-position:72% 50%}
 .strip a:focus-visible{outline-offset:-6px;outline-color:#fff}
 @media(hover:hover){.strip a:hover{flex:2.4}}
 @media(max-width:700px){.strip{flex-wrap:wrap;align-content:flex-start;flex:none}.top{min-height:0}.strip a,.strip a:first-child{flex:1 1 25%;height:24svh}.strip a:first-child{flex-basis:100%}.bar .sec{display:none}}
 </style>
 <header class="top">
-  <div class="bar"><b>Sergio Acedo, Granada</b><a class="sec" href="#mutek" data-es="Proyectos">Work</a><a class="sec" href="#loops" data-es="Carteles y loops">Posters and loops</a><a href="#contact" data-es="Contacto">Contact</a><button id="lang" type="button" aria-label="Ver en español">ES</button></div>
+  <div class="bar"><b>Sergio Acedo, Granada</b><a class="sec" href="#recede" data-es="Proyectos">Work</a><a class="sec" href="#loops" data-es="Carteles y loops">Posters and loops</a><a href="#contact" data-es="Contacto">Contact</a><button id="lang" type="button" aria-label="Ver en español">ES</button></div>
   <h1 data-es="Motion design para títulos, producto y música">Motion design for titles, products and music</h1>
   <nav class="strip" aria-label="Projects">
+    <a href="#recede" aria-label="Recede"><video muted loop playsinline preload="metadata" poster="media/h_recede.jpg" src="media/h_recede.mp4" data-auto></video></a>
     <a href="#mutek" aria-label="MUTEK"><video muted loop playsinline preload="metadata" poster="media/h_mutek.jpg" src="media/h_mutek.mp4" data-auto></video></a>
     <a href="#komma" aria-label="KOMMA"><video muted loop playsinline preload="metadata" poster="media/h_komma.jpg" src="media/h_komma.mp4" data-auto></video></a>
     <a href="#particles" aria-label="PARTICLES 2.0"><video muted loop playsinline preload="metadata" poster="media/h_particles.jpg" src="media/h_particles.mp4" data-auto></video></a>
@@ -77,7 +79,7 @@ video{display:block;width:100%;background:#000}
 .tall .txt{display:grid;gap:30px;max-width:620px}
 .flip .in{grid-template-columns:minmax(0,1fr) auto}.flip video{order:2}.flip .txt{justify-self:end}
 @media(max-width:900px){.wide .row,.tall .in,.flip .in{grid-template-columns:minmax(0,1fr)}.flip video{order:0}.flip .txt{justify-self:start}.tall video{height:auto;width:min(100%,440px)}}
-#mutek{background:#6a1fe0;color:#fff}#komma{background:#000;color:#fff}#particles{background:#fff;color:#0b0b0c}
+#recede{background:#dbe6dc;color:#10281e}#mutek{background:#6a1fe0;color:#fff}#komma{background:#000;color:#fff}#particles{background:#fff;color:#0b0b0c}
 .duo .in{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:clamp(12px,1.6vw,24px);align-items:center}
 .duo .in>video{width:auto;height:min(80svh,740px);aspect-ratio:9/16;max-width:100%}
 .duo .txt{display:grid;gap:30px;max-width:520px;margin-left:clamp(12px,3vw,48px)}
@@ -91,6 +93,19 @@ video{display:block;width:100%;background:#000}
 @media(hover:hover){.set button:hover video{transform:scale(1.03)}}
 @media(max-width:700px){.set{grid-template-columns:repeat(2,minmax(0,1fr))}}#tr808{background:#e6e3de}#run{background:#ff5320;color:#0b0b0c}#laniakea{background:#000;color:#f5f5f7}#enebe{background:#1c27a8;color:#fff}#atom{background:#c20d1c;color:#fff}
 </style>
+<section class="case wide" id="recede"><div class="in">
+  <h2>Recede</h2>
+  <video controls playsinline preload="none" poster="media/recede.jpg" src="media/recede.mp4" aria-label="Recede"></video>
+  <div class="row">
+    <p class="lead" data-es="Lanzamiento de un plugin de delay que se puede ver: cada eco es un disco que se aleja.">Launch film for a delay you can see: every echo is a disc that moves away from you.</p>
+    <ul class="pts">
+      <li><h3 data-es="La posición es el tiempo y el color, el volumen">Position is time, colour is volume</h3><p data-es="Cada disco está donde suena su eco y palidece al perder volumen. Distance abre los huecos y Bend curva la fila hacia el lado por el que suena.">Each disc sits where its echo sounds and pales as it gets quieter. Distance opens the gaps and Bend curves the row towards the side you hear it on.</p></li>
+      <li><h3 data-es="La misma frase, dos veces">The same phrase, twice</h3><p data-es="Primero seca y después con el plugin. La melodía es idéntica, así que lo que se nota es el efecto.">First dry, then with the plugin. The melody is identical, so what you notice is the effect.</p></li>
+    </ul>
+    <dl class="facts"><dt data-es="Proyecto">Project</dt><dd data-es="Concepto propio, 2026. El plugin es inventado y no está a la venta.">Self-initiated concept, 2026. The plugin is fictional and not for sale.</dd><dt data-es="Técnica">Made with</dt><dd data-es="Interfaz, 3D, luz y sonido en código">Interface, 3D, light and sound in code</dd><dt data-es="Duración">Length</dt><dd>0:20</dd></dl>
+  </div>
+</div></section>
+
 <section class="case wide" id="mutek"><div class="in">
   <h2>MUTEK Open Title</h2>
   <video controls playsinline preload="none" poster="media/mutek.jpg" src="media/mutek.mp4" aria-label="MUTEK Open Title"></video>
