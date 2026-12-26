@@ -41,15 +41,16 @@ video{display:block;width:100%;background:#000}
 .strip a{flex:1;position:relative;overflow:hidden;transition:flex .6s cubic-bezier(.2,.8,.2,1)}
 .strip a:first-child{flex:2}
 .strip video{position:absolute;inset:0;height:100%;object-fit:cover}
-.strip a:first-child video{object-position:27.5% 50%}.strip a:nth-child(2) video{object-position:72% 50%}
+.strip a[href="#recede"] video{object-position:27.5% 50%}.strip a[href="#mutek"] video{object-position:72% 50%}
 .strip a:focus-visible{outline-offset:-6px;outline-color:#fff}
 @media(hover:hover){.strip a:hover{flex:2.4}}
-@media(max-width:700px){.strip{flex-wrap:wrap;align-content:flex-start;flex:none}.top{min-height:0}.strip a,.strip a:first-child{flex:1 1 25%;height:24svh}.strip a:first-child{flex-basis:100%}.bar .sec{display:none}}
+@media(max-width:700px){.strip{flex-wrap:wrap;align-content:flex-start;flex:none}.top{min-height:0}.strip a,.strip a:first-child{flex:1 1 30%;height:24svh}.strip a:first-child{flex-basis:100%}.bar .sec{display:none}}
 </style>
 <header class="top">
-  <div class="bar"><b>Sergio Acedo, Granada</b><a class="sec" href="#recede" data-es="Proyectos">Work</a><a class="sec" href="#loops" data-es="Carteles y loops">Posters and loops</a><a href="#contact" data-es="Contacto">Contact</a><button id="lang" type="button" aria-label="Ver en español">ES</button></div>
+  <div class="bar"><b>Sergio Acedo, Granada</b><a class="sec" href="#cripta" data-es="Proyectos">Work</a><a class="sec" href="#loops" data-es="Carteles y loops">Posters and loops</a><a href="#contact" data-es="Contacto">Contact</a><button id="lang" type="button" aria-label="Ver en español">ES</button></div>
   <h1 data-es="Motion design para títulos, producto y música">Motion design for titles, products and music</h1>
   <nav class="strip" aria-label="Projects">
+    <a href="#cripta" aria-label="Cripta 64"><video muted loop playsinline preload="metadata" poster="media/h_cripta.jpg" src="media/h_cripta.mp4" data-auto></video></a>
     <a href="#recede" aria-label="Recede"><video muted loop playsinline preload="metadata" poster="media/h_recede.jpg" src="media/h_recede.mp4" data-auto></video></a>
     <a href="#mutek" aria-label="MUTEK"><video muted loop playsinline preload="metadata" poster="media/h_mutek.jpg" src="media/h_mutek.mp4" data-auto></video></a>
     <a href="#komma" aria-label="KOMMA"><video muted loop playsinline preload="metadata" poster="media/h_komma.jpg" src="media/h_komma.mp4" data-auto></video></a>
@@ -79,7 +80,7 @@ video{display:block;width:100%;background:#000}
 .tall .txt{display:grid;gap:30px;max-width:620px}
 .flip .in{grid-template-columns:minmax(0,1fr) auto}.flip video{order:2}.flip .txt{justify-self:end}
 @media(max-width:900px){.wide .row,.tall .in,.flip .in{grid-template-columns:minmax(0,1fr)}.flip video{order:0}.flip .txt{justify-self:start}.tall video{height:auto;width:min(100%,440px)}}
-#recede{background:#dbe6dc;color:#10281e}#mutek{background:#6a1fe0;color:#fff}#komma{background:#000;color:#fff}#particles{background:#fff;color:#0b0b0c}
+#cripta{background:#000;color:#f1ede2}#recede{background:#dbe6dc;color:#10281e}#mutek{background:#6a1fe0;color:#fff}#komma{background:#000;color:#fff}#particles{background:#fff;color:#0b0b0c}
 .duo .in{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:clamp(12px,1.6vw,24px);align-items:center}
 .duo .in>video{width:auto;height:min(80svh,740px);aspect-ratio:9/16;max-width:100%}
 .duo .txt{display:grid;gap:30px;max-width:520px;margin-left:clamp(12px,3vw,48px)}
@@ -93,6 +94,19 @@ video{display:block;width:100%;background:#000}
 @media(hover:hover){.set button:hover video{transform:scale(1.03)}}
 @media(max-width:700px){.set{grid-template-columns:repeat(2,minmax(0,1fr))}}#tr808{background:#e6e3de}#run{background:#ff5320;color:#0b0b0c}#laniakea{background:#000;color:#f5f5f7}#enebe{background:#1c27a8;color:#fff}#atom{background:#c20d1c;color:#fff}
 </style>
+<section class="case wide" id="cripta"><div class="in">
+  <h2>Cripta 64</h2>
+  <video controls playsinline preload="none" poster="media/cripta.jpg" src="media/cripta.mp4" aria-label="Cripta 64"></video>
+  <div class="row">
+    <p class="lead" data-es="Lanzamiento de mi caja de ritmos para el Akai APC mini: un esqueleto pulsa un pad y vuelve a la vida.">Launch film for my drum machine app for the Akai APC mini: a skeleton presses a pad and comes back to life.</p>
+    <ul class="pts">
+      <li><h3 data-es="Lo tocas aquí y pasa allí">You touch it here, it happens there</h3><p data-es="La pantalla es la aplicación real, capturada fotograma a fotograma. Cada pad se enciende a la vez en el controlador y en el ordenador.">The screen is the real app, captured frame by frame. Each pad lights up on the controller and on the computer at the same time.</p></li>
+      <li><h3 data-es="El vídeo se parece a la aplicación">The film looks like the app</h3><p data-es="Blanco y negro, puntos y un color por pista. El rojo es del bombo: el primer pad, los ojos y la T del logo.">Black, white, dots and one colour per track. Red belongs to the kick: the first pad, the eyes and the T in the logo.</p></li>
+    </ul>
+    <dl class="facts"><dt data-es="Proyecto">Project</dt><dd data-es="Aplicación y vídeo propios, 2026. No oficial, sin relación con Akai.">My own app and film, 2026. Unofficial, not connected to Akai.</dd><dt data-es="Técnica">Made with</dt><dd data-es="Aplicación, 3D, luz, tipografía y sonido en código">App, 3D, light, type and sound in code</dd><dt data-es="Duración">Length</dt><dd>0:22</dd></dl>
+  </div>
+</div></section>
+
 <section class="case wide" id="recede"><div class="in">
   <h2>Recede</h2>
   <video controls playsinline preload="none" poster="media/recede.jpg" src="media/recede.mp4" aria-label="Recede"></video>
@@ -250,7 +264,7 @@ dialog button{flex:none;font:500 16px "Schibsted Grotesk",sans-serif;min-height:
       <ul><li><a href="https://www.linkedin.com/in/sergio-acedo-almansa-0b739a36a/">LinkedIn</a></li><li><a href="https://www.behance.net/sergioacedoalmansa">Behance</a></li><li><a href="https://www.instagram.com/esecerdo/">Instagram</a></li></ul>
     </div>
   </div>
-  <small data-es="Modelo 3D «TR-808» de VictorBorgions, Sketchfab, CC BY 4.0. Zapatilla basada en «Nike Air Zoom Pegasus 36» de quaz30, Sketchfab, CC BY 4.0, modificada. Las marcas pertenecen a sus dueños y aparecen en proyectos no encargados.">3D model "TR-808" by VictorBorgions, Sketchfab, CC BY 4.0. Shoe based on "Nike Air Zoom Pegasus 36" by quaz30, Sketchfab, CC BY 4.0, modified. Brands belong to their owners and appear in uncommissioned projects.</small>
+  <small data-es="Modelo 3D «TR-808» de VictorBorgions, Sketchfab, CC BY 4.0. Zapatilla basada en «Nike Air Zoom Pegasus 36» de quaz30, Sketchfab, CC BY 4.0, modificada. Huesos de Cripta 64: BodyParts3D, © The Database Center for Life Science, CC BY 4.0, adaptados. Las marcas pertenecen a sus dueños y aparecen en proyectos no encargados.">3D model "TR-808" by VictorBorgions, Sketchfab, CC BY 4.0. Shoe based on "Nike Air Zoom Pegasus 36" by quaz30, Sketchfab, CC BY 4.0, modified. Cripta 64 bones: BodyParts3D, © The Database Center for Life Science, CC BY 4.0, adapted. Brands belong to their owners and appear in uncommissioned projects.</small>
 </div></footer>
 <script>
 {
