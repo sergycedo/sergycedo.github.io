@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Máscara</title>
-<meta name="claude:search" content="App in Spanish for learning to produce dark hypnotic electronic music by making it. Twelve timed sessions with step by step pictures of a pad controller and a pocket FM synth, short theory you hear and compare on a rhythm wheel, and a notebook. Black, white and red with pixel blackletter titles, made for phone and laptop.">
+<meta name="claude:search" content="App in Spanish for learning to produce dark hypnotic electronic music by making it. Pick an emotion for the day (emptiness, melancholy, chaos, calm) and follow three sessions each, with step by step pictures of a pad controller and a pocket FM synth, short theory you hear and compare on a rhythm wheel, and a notebook. Black, white and red with pixel blackletter titles, made for phone and laptop.">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Máscara"><meta name="theme-color" content="#000000">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -84,126 +84,133 @@ details{border-top:1px solid #555;padding:12px 0}summary{cursor:pointer;font-wei
 
 .fb{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;border:var(--l);font-weight:600;cursor:pointer;position:relative}.fb input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:16px}.fb:focus-within{outline:2px dashed #fff;outline-offset:3px}
 @media(max-width:899px){.ses .cards button:not([aria-pressed=true]) small{display:none}}
+
+.ways{display:grid;border-bottom:var(--l)}.ways>button{border:0;border-top:var(--l);padding:16px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;text-align:left;align-items:center;font-weight:400}.ways .big{font-size:clamp(46px,13.5vw,68px)}.ways .k{grid-column:1/-1;color:#c4c4c4}.pr{display:flex;gap:5px}.pr i{width:14px;height:14px;border:1px solid #fff}.pr .d{background:var(--r);border-color:var(--r)}.ways .via .big{color:var(--r)}
+.now{border:var(--l);padding:16px;display:grid;gap:12px}.qs{display:grid}.qs>div{border-top:1px solid #555;padding:12px 0;display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px}.qs dt{font-weight:650}.qs small{display:block;font-size:15px;color:#ff5a68;margin-top:2px}
+.or{border-left:var(--l);padding-left:12px;font-size:15px;color:#c4c4c4}.or b{display:block;color:#fff;font-weight:650}.mine{border-top:var(--l);padding-top:16px;display:grid;gap:12px}.step button{width:56px;padding:0;font-size:24px}.step span{min-width:104px;text-align:center;font-weight:650;font-variant-numeric:tabular-nums}
+@media(min-width:900px){.ways>button{grid-template-columns:320px minmax(0,1fr) auto}.ways .k{grid-column:auto}.paths{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head>
 <body><main></main><nav aria-label="Secciones"></nav>
 <script>
 {
 /* ---------- content ---------- */
-// layers: k kick, b bass, c clap, h hat, o open hat, p tom, s synth. White = the mask. Red = what is underneath
-const st=(...n)=>n.map(x=>(x>8?2:1)+':'+((x-1)%8+1));
-const K='x...x...x...x...',B='..a...aa..a...a.',O='..x...x...x...x.',H='xx.xxx.xxx.xxx.x',E5='x...x..x..x..x..',E5r='.x...x..x..x..x.';
-const PRO={0:[0,2,4],16:[0,2,5],32:[2,4,6],48:[1,3,6]},MEL={0:[7],5:[9],10:[12],16:[9],22:[7],27:[5]},CH={0:[0,2,4],16:[5,7,9]};
-const BLOCKS=[{n:'Construir la máscara',t:'Orden, repetición, control.'},{n:'Dejar ver lo de debajo',t:'Melodía, acordes, sonidos tuyos.'},{n:'Terminar la pieza',t:'Acordes, sonido propio, forma y toma final.'}];
-const D_FIL={n:'Filtro',v:{m:'apc',mode:'beat',shift:1,fader:5},x:'Mantén SHIFT y mueve el quinto fader, muy despacio.'},
- D_MUT={n:'Mutes',v:{m:'apc',mode:'beat',bottom:[1,2,6]},x:'La fila de botones de abajo quita y pone cada pista.'},
+// layers: k kick, b bass, c snare, h hat, o open hat, p tom, u own sample, s synth. White = the mask. Red = what is underneath
+const st=(...n)=>n.map(x=>(x>8?2:1)+':'+((x-1)%8+1)),pos=(p,c)=>[...p].map((x,i)=>x!=='.'&&(!c||x===c)?i+1:0).filter(Boolean),dice=a=>a.slice(0,-1).join(', ')+' y '+a[a.length-1];
+const K='x...x...x...x...',K2='x.........x.....',SN='....x.......x...',KH='x...............',SH='........x.......',KM='x.......x.......',B='..a...aa..a...a.',BA='..aha.aa.ha.a.ha',BC='..a...a.......a.',O='..x...x...x...x.',H='xx.xxx.xxx.xxx.x',HC='x.x.x.x.x.x.x.x.',E5='x...x..x..x..x..',E5r='.x...x..x..x..x.',UV='....u..u....u.u.';
+const UP={2:[0],6:[2],10:[4],14:[7],18:[0],22:[2],26:[5],30:[7]},DN={2:[7],6:[4],10:[2],14:[0],18:[7],22:[5],26:[2],30:[0]},AF={0:[0,2,4],16:[0,2,5]},A7={0:[0,2,4,6],16:[0,2,4,5]};
+const v=(o)=>({m:'apc',mode:'beat',...o}),beat=(sel,h,o)=>v({sel,hl:h,...o}),pc=(...rows)=>({m:'pc',tab:'Sonidos',rows}),fmv=(...hl)=>({m:'fm',hl}),pat=(...hl)=>({m:'apc',mode:'pattern',side:7,hl}),txt=(...rows)=>({m:'txt',rows});
+const EMO=[
+{n:'Vacío',k:'Lento, da vueltas y está lejos.',bpm:125,x:2,kit:'Hard techno',q:[['El suelo','Lento y recto. Para ti, lo lento es vacío.','Tuyo'],['Las notas','Suben y vuelven siempre al principio. No buscan salida.','Tuyo'],['La distancia','Lejos: mucha reverb y el filtro casi cerrado.','Estudio']],demo:{p:{k:K,b:B,s:UP}}},
+{n:'Melancolía',k:'Triste, sucia, y se baila.',bpm:138,x:1,kit:'Hard techno',q:[['El suelo','Bombo fuerte y contratiempo. La tristeza no te para.','Tuyo'],['Las notas','Bajan. Suele oírse como tristeza, pero la prueba es floja.','Estudio débil'],['La distancia','Cerca y con distorsión.','Estudio']],demo:{p:{k:K,b:B,o:O,s:DN}}},
+{n:'Caos',k:'Una línea que insiste hasta soltarte.',bpm:150,x:0,kit:'Hard techno',q:[['El suelo','Rápido y sin descanso. La velocidad es provisional: falta medir tu referencia.','Sin confirmar'],['Las notas','Casi una sola, con saltos de octava. Ningún acorde.','Género'],['La distancia','Encima de ti. El filtro y CRUSH hacen de melodía.','Género']],demo:{p:{k:K,b:BA,h:H,o:O},drive:.8,auto:1}},
+{n:'Calma',k:'Todo corre y tú estás quieto.',bpm:172,x:2,kit:'DnB',q:[['El suelo','Muy rápido y partido. Para ti, la velocidad es refugio.','Tuyo'],['Las notas','Acordes largos con séptima, que no se mueven.','Estudio'],['La distancia','Lejos, con mucha reverb.','Estudio']],demo:{p:{k:K2,c:SN,h:HC,b:BC,s:A7},pad:1}}];
+const D_FIL={n:'Filtro',v:v({shift:1,fader:5}),x:'Mantén SHIFT y mueve el quinto fader, muy despacio.'},
+ D_REV={n:'Reverb',v:v({shift:1,fader:7}),x:'Mantén SHIFT y sube el séptimo fader: todo se aleja.'},
+ D_MUT={n:'Mutes',v:v({bottom:[1,2,8]}),x:'La fila de botones de abajo quita y pone cada pista.'},
  D_CRU={n:'CRUSH',v:{m:'apc',mode:'fx',side:6,hl:['4:4']},x:'En el modo FX, mantén el pad CRUSH y suéltalo cuando quieras.'},
- D_KIL={n:'KILL',v:{m:'apc',mode:'fx',side:6,hl:['4:7']},x:'En el modo FX, mantén KILL: solo quedan bombo y bajo.'},
+ D_FRE={n:'FRENO',v:{m:'apc',mode:'fx',side:6,hl:['4:1']},x:'En el modo FX, mantén FRENO: todo se hunde.'},
+ D_ROLL={n:'Repetir un trozo',v:{m:'apc',mode:'fx',side:6,hl:['1:3','1:4','1:6']},x:'En el modo FX, mantén un pad de la fila de arriba.'},
  D_ROT={n:'Girar los cinco golpes',v:{m:'apc',mode:'euclid',side:8,hl:['2:5']},x:'En el modo EUCLID, pulsa otra vez el mismo pad.'},
- D_DRI={n:'Drive',v:{m:'apc',mode:'beat',shift:1,fader:3},x:'Mantén SHIFT y sube el tercer fader.'},
- D_VOL={n:'Volumen de las dos capas',v:{m:'apc',mode:'beat',fader:8},x:'Baja el bombo con el primer fader mientras subes la melodía con el octavo.'};
+ D_DRI={n:'Drive',v:v({shift:1,fader:3}),x:'Mantén SHIFT y sube el tercer fader.'},
+ D_VOL={n:'Volumen de las notas',v:v({fader:8}),x:'Sube y baja el octavo fader. Prueba a dejar el sinte casi inaudible.'};
+const nuevo=e=>[{x:'Elige un hueco vacío para tu patrón.',d:'Botón PATRÓN a la derecha y un pad de las dos primeras filas que no esté lleno.',v:pat('1:'+(e+1))},{x:`Pon {bpm} BPM, el kit ${e===3?'DnB · Selva':'Hard techno · Búnker'} y la escala Menor.`,d:'El tempo va arriba. El kit y la escala, en la pestaña Sonidos. La tónica, en La.',v:pc('BPM: {bpm}','Kit: '+(e===3?'DnB · Selva':'Hard techno · Búnker'),'Escala: Menor, en La')}];
+const DOS={x:'Alarga el patrón a dos compases.',d:'En BEAT, el pad 2 C. El ritmo se copia solo en el segundo compás.',v:v({side:3,hl:['5:6']}),on:['k','b','c','h','o']};
 const S=[
-{t:'Una sola nota',b:0,obj:'Un bombo, una nota y diez minutos.',bpm:150,pat:{k:K,b:B},
- steps:[
-  {x:'Elige un hueco vacío para tu patrón nuevo.',d:'Botón PATRÓN a la derecha y un pad de las dos primeras filas que no esté lleno.',v:{m:'apc',mode:'pattern',side:7,hl:['1:2']}},
-  {x:'Pon 150 BPM, el kit Hard techno y la escala Menor.',d:'El tempo va arriba. El kit y la escala, en la pestaña Sonidos.',v:{m:'pc',tab:'Sonidos',rows:['BPM: 150','Kit: Hard techno','Escala: Menor']}},
-  {x:'Vuelve a BEAT y elige KICK.',d:'La tercera fila elige la pista que vas a escribir.',v:{m:'apc',mode:'beat',side:3,hl:['3:1']}},
-  {x:'Marca el bombo en los pasos 1, 5, 9 y 13.',d:'Las dos primeras filas son los 16 pasos del compás.',v:{m:'apc',mode:'beat',sel:0,hl:st(1,5,9,13)},on:['k']},
-  {x:'Elige la pista ACID y pon cinco golpes, todos con la misma nota.',d:'Ninguno encima del bombo. Estos son un ejemplo: busca los tuyos.',v:{m:'apc',mode:'beat',sel:1,hl:['3:2',...st(3,7,8,11,15)]},on:['k','b']}],
- play:[D_FIL,D_MUT,D_CRU],soltar:'Toca solo estas tres cosas. Cuando te aburras, sigue: lo tuyo suele aparecer después.',
- th:{t:'Repetir también es decir algo',x:'Si nada cambia, el oído deja de escuchar la nota y empieza a escuchar el sonido. Por eso un filtro que se abre muy despacio emociona más que una nota nueva.',vs:[{n:'Cinco notas',p:{k:K,b:'..a...cd..h...f.'}},{n:'Una nota',p:{k:K,b:B}},{n:'Una nota y el filtro',p:{k:K,b:B},auto:1}]}},
-{t:'Cinco contra cuatro',b:0,obj:'Un ritmo que nunca termina de encajar.',bpm:150,pat:{k:K,b:B,o:O,p:E5r},
- steps:[
-  {x:'Duplica el patrón de la sesión 1.',d:'En PATRÓN, el pad DUPL lo copia al siguiente hueco libre.',v:{m:'apc',mode:'pattern',side:7,hl:['3:3']},on:['k','b']},
-  {x:'Añade OHAT en 3, 7, 11 y 15.',d:'Es el contratiempo: justo a medio camino entre dos bombos.',v:{m:'apc',mode:'beat',sel:5,hl:['3:6',...st(3,7,11,15)]},on:['k','b','o']},
-  {x:'Entra en EUCLID y pulsa la quinta columna de TOM.',d:'TOM es la segunda fila por arriba. Reparte cinco golpes en el compás.',v:{m:'apc',mode:'euclid',side:8,hl:['2:5']},on:['k','b','o','p']},
-  {x:'Pulsa otra vez el mismo pad para girarlos.',d:'Son los mismos cinco golpes, desplazados. Quédate con el giro que más te atrape.',v:{m:'apc',mode:'euclid',side:8,hl:['2:5']},on:['k','b','o','p']}],
- play:[D_ROT,D_FIL,D_MUT],soltar:'Busca el giro que te descoloque. No lo arregles.',
- th:{t:'Pulso y contratiempo',x:'El bombo divide el compás en cuatro. Los cinco golpes no caen con él salvo alguna vez, y el oído se queda buscando el encaje. De esa búsqueda sale la hipnosis.',vs:[{n:'Cuatro',p:{k:K,p:'..x...x...x...x.'}},{n:'Cinco contra cuatro',p:{k:K,p:E5}},{n:'Cinco, girado',p:{k:K,p:E5r}}]}},
-{t:'Ensuciar',b:0,obj:'La textura es el carácter.',bpm:150,pat:{k:K,b:'a.aa..aa.aa..aa.'.replace(/^a/,'.').replace(/(?<=^.{8})\./,'.'),h:H,o:O,p:E5r},
- steps:[
-  {x:'Duplica el patrón y añade HAT.',d:'En casi todos los pasos, dejando libres los de OHAT.',v:{m:'apc',mode:'beat',sel:4,hl:['3:5',...st(1,2,4,5,6,8,9,10,12,13,14,16)]},on:['k','b','h','o','p']},
-  {x:'Sube el DRIVE del bajo hasta que se rompa.',d:'Luego baja un poco. El sitio interesante está justo antes de romperse.',v:{m:'apc',mode:'beat',shift:1,fader:3},on:['k','b'],drive:.9},
-  {x:'Prueba CRUSH y FRENO en el modo FX.',d:'Mantén el pad y suelta. CRUSH ensucia todo; FRENO lo hunde.',v:{m:'apc',mode:'fx',side:6,hl:['4:1','4:4']},on:['k','b','h','o','p'],crush:1}],
- play:[D_DRI,D_CRU,D_FIL],soltar:'Hoy está permitido que suene mal.',
- th:{t:'Qué añade la distorsión',x:'Distorsionar es sumar armónicos: sonidos más agudos que no estaban. Por eso un bajo sucio se oye en un móvil y uno limpio no. Suena más fuerte sin subir el volumen.',vs:[{n:'Limpio',p:{k:K,b:B},drive:.02},{n:'Con drive',p:{k:K,b:B},drive:.95},{n:'Con crush',p:{k:K,b:B},crush:1}]}},
-{t:'Tres minutos con mutes',b:0,obj:'Tu primera toma entera.',bpm:150,pat:{k:K,b:B,h:H,o:O,p:E5r},take:1,
- steps:[
-  {x:'Abre el patrón que más te guste de los tres.',d:'No escribas nada nuevo. Todo lo que necesitas ya está.',v:{m:'apc',mode:'pattern',side:7,hl:['1:2','1:3','1:4']},on:['k','b','h','o','p']},
-  {x:'Silencia todo menos el bombo.',d:'Botones de abajo: encendido suena, apagado calla.',v:{m:'apc',mode:'beat',bottom:[2,5,6,7]},on:['k']},
-  {x:'Practica una vez: entra una pista cada ocho compases.',d:'A 150 BPM, ocho compases son unos 13 segundos.',v:{m:'apc',mode:'beat',bottom:[2,5,6,7]},on:['k','b']}],
- play:[D_MUT,D_KIL,D_FIL],soltar:'Haz tres tomas de tres minutos seguidas, sin parar a escucharlas.',
- th:{t:'Quitar pesa más que poner',x:'La tensión no se consigue añadiendo, sino retirando algo que el cuerpo ya esperaba. Cuando el bombo vuelve, parece más grande que antes, y es el mismo.',vs:[{n:'Siempre todo',p:{k:K,b:B,h:H,o:O}},{n:'Se va el bombo y vuelve',p:{k:K,b:B,h:H,o:O},bars:n=>n%8>=4?['h','o','b']:null}]}},
-{t:'Tres notas tristes',b:1,obj:'Aparece lo de debajo.',bpm:150,pat:{k:K,b:B,o:O,s:MEL},
- steps:[
-  {x:'Elige un sonido frágil para SYN.',d:'En Sonidos, prueba Vidrio FM. Si ya tienes el FM-1, busca una campana girando PRESETS.',v:{m:'fm',hl:['PRESETS']}},
-  {x:'Entra en TECLAS y pulsa SYN.',d:'Toda la rejilla es un teclado que no desafina.',v:{m:'apc',mode:'keys',side:4,hl:['1:4']}},
-  {x:'Usa solo tres teclas: primera, tercera y sexta de la fila de abajo.',d:'Son la tónica, la tercera y la sexta. Con esas tres ya hay tristeza.',v:{m:'apc',mode:'keys',hl:['8:1','8:3','8:6']},on:['k','b','s']},
-  {x:'Pulsa REC y tócalas mientras suena.',d:'Pocas notas y mucho hueco. Si te equivocas, DESH en el modo PATRÓN.',v:{m:'apc',mode:'keys',side:2,hl:['8:1','8:3','8:6']},on:['k','b','o','s']}],
- play:[{n:'Las tres teclas',v:{m:'apc',mode:'keys',hl:['8:1','8:3','8:6']},x:'Solo tres notas. Cambia el orden y el silencio.'},D_VOL,D_FIL],soltar:'Toca la melodía como si no quisieras que nadie la oyera.',
- th:{t:'La escala menor',x:'La tónica es la casa. La tercera decide el ánimo: medio tono más abajo y deja de ser alegre. La sexta menor añade el peso. Escucha cómo cambia la misma melodía.',vs:[{n:'Solo la tónica',p:{k:K,s:{0:[7],5:[7],10:[7]}}},{n:'En mayor',p:{k:K,s:MEL},major:1},{n:'En menor',p:{k:K,s:MEL}}]}},
-{t:'Dos acordes largos',b:1,obj:'Una niebla sobre la máquina.',bpm:150,pat:{k:K,b:B+'..f...ff..f...f.',s:CH},pad:1,
- steps:[
-  {x:'Alarga el patrón a dos compases.',d:'En BEAT, el pad 2 C.',v:{m:'apc',mode:'beat',side:3,hl:['5:6']},on:['k','b']},
-  {x:'Busca un pad en el FM-1.',d:'Gira PRESETS hasta uno que aparezca despacio. Sin FM-1, usa el sonido Niebla de Cripta.',v:{m:'fm',hl:['PRESETS']}},
-  {x:'Dale espacio: FX, reverb Hall.',d:'KNOB3 sube la mezcla. Mejor pasarse que quedarse corto.',v:{m:'fm',hl:['FX','KNOB3']}},
-  {x:'En TECLAS, activa ACORD.',d:'Ahora cada tecla toca tres notas a la vez.',v:{m:'apc',mode:'keys',side:4,hl:['1:8']}},
-  {x:'Con REC, toca la primera tecla en C1 y la sexta en C2.',d:'Un acorde por compás, justo al empezar.',v:{m:'apc',mode:'keys',side:2,hl:['8:1','8:6']},on:['k','b','s']}],
- play:[D_VOL,D_FIL,{n:'Mezcla de la reverb',v:{m:'fm',hl:['FX','KNOB3']},x:'En FX, dentro de Reverb, KNOB3.'}],soltar:'Deja que los acordes tapen el bombo de vez en cuando.',
- th:{t:'Del primer grado al sexto',x:'Un acorde son tres notas de la escala, saltando una cada vez. Del primero al sexto comparten dos notas, así que el cambio se nota sin romper nada: parece un recuerdo.',vs:[{n:'Un acorde quieto',p:{k:K,s:{0:[0,2,4],16:[0,2,4]}},pad:1},{n:'Del primero al sexto',p:{k:K,s:CH},pad:1},{n:'Del primero al cuarto',p:{k:K,s:{0:[0,2,4],16:[3,5,7]}},pad:1}]}},
-{t:'Un sonido de tu día',b:1,obj:'Lo que nadie más tiene.',bpm:150,pat:{k:K,b:B,o:O,u:'....u..u....u.u.'},
- steps:[
-  {x:'Graba con el móvil algo que te haya pesado hoy.',d:'Una persiana, un carro, un ascensor. Dos segundos bastan.',v:{m:'txt',rows:['Notas de voz','2 segundos','Cerca y sin hablar']}},
-  {x:'Pásalo al portátil y arrástralo sobre Cripta.',d:'Se guarda en Sonidos, Mis samples.',v:{m:'pc',tab:'Sonidos',rows:['Mis samples','Pista: Perc','Usar en su pista']}},
-  {x:'Recorta solo el golpe.',d:'Arrastra los extremos de la onda. Prueba también Invertir.',v:{m:'pc',tab:'Sonidos',rows:['Recorta los extremos','Invertir','Afinado: Fijo']}},
-  {x:'Escríbelo en su pista donde estorbe.',d:'Fuera del bombo, en sitios raros.',v:{m:'apc',mode:'beat',sel:6,hl:['3:7',...st(5,8,13,15)]},on:['k','b','o','u']}],
- play:[{n:'Repetir tu sonido',v:{m:'apc',mode:'beat',sel:6,hl:['3:7','4:4','4:6']},x:'Con tu pista elegida, mantén un pad de la cuarta fila.'},D_CRU,D_MUT],soltar:'Que tu sonido deje de reconocerse.',
- th:{t:'Un sonido tuyo no se puede copiar',x:'Un sonido real trae consigo un lugar. Repetido a compás deja de ser una persiana y pasa a ser un instrumento. Carga aquí el tuyo y escúchalo así.',file:1,vs:[{n:'Una vez',p:{u:'u...............'}},{n:'A compás',p:{k:K,u:'....u..u....u.u.'}},{n:'Muy grave',p:{k:K,u:'....u..u....u.u.'},rate:.45}]}},
-{t:'Las dos capas',b:1,obj:'Fuerte contra frágil, en una toma.',bpm:150,pat:{k:K,b:B+'..f...ff..f...f.',o:O,p:E5r,s:CH},pad:1,take:1,
- steps:[
-  {x:'Junta lo que tengas: bombo, nota, melodía o acordes, y tu sonido.',d:'Si algo no te dice nada, fuera.',v:{m:'apc',mode:'beat',side:3,hl:['3:1','3:2','3:7','3:8']},on:['k','b','o','s']},
-  {x:'Decide qué pistas son máscara y cuáles son lo de debajo.',d:'Escríbelo. Los botones de abajo ya son dos equipos.',v:{m:'apc',mode:'beat',bottom:[1,2,6]},on:['k','b','o']},
-  {x:'Practica el cruce una vez.',d:'Baja el bombo mientras sube el sinte. Y al revés.',v:{m:'apc',mode:'beat',fader:8},on:['s','p']}],
- play:[D_VOL,D_MUT,D_CRU],soltar:'Tres tomas de tres minutos. En cada una, la máscara cae una sola vez.',
- th:{t:'Contraste',x:'Algo suena frágil solo si antes hubo fuerza. Si las dos capas están siempre al máximo, se anulan. Dale a cada una su momento.',vs:[{n:'Las dos siempre',p:{k:K,b:B,h:H,o:O,s:CH},pad:1},{n:'Se turnan',p:{k:K,b:B,h:H,o:O,s:CH},pad:1,bars:n=>n%8<4?['k','b','h','o']:['s','p']}]}},
-{t:'Cuatro acordes',b:2,obj:'Una progresión que da vueltas sin cerrarse.',bpm:150,pat:{k:K,b:B,o:O,s:PRO},pad:1,
- steps:[
-  {x:'Alarga el patrón a cuatro compases.',d:'En BEAT, el pad 4 C. Cada compás llevará un acorde.',v:{m:'apc',mode:'beat',side:3,hl:['5:7']},on:['k','b']},
-  {x:'Compás C1, La menor: mantén el paso 1 y pulsa las teclas 1, 3 y 5.',d:'Con la pista SYN elegida. Las teclas son las de la última fila. El acorde se queda guardado en ese paso.',v:{m:'apc',mode:'beat',sel:7,hl:['5:1','1:1','8:1','8:3','8:5']},on:['k','s']},
-  {x:'Compás C2, Fa: teclas 1, 3 y 6.',d:'Solo se mueve un dedo. Por eso el cambio suena suave.',v:{m:'apc',mode:'beat',sel:7,hl:['5:2','1:1','8:1','8:3','8:6']},on:['k','s']},
-  {x:'Compás C3, Do: teclas 3, 5 y 7.',d:'Aquí se abre la luz un momento.',v:{m:'apc',mode:'beat',sel:7,hl:['5:3','1:1','8:3','8:5','8:7']},on:['k','s']},
-  {x:'Compás C4, Sol: teclas 2, 4 y 7.',d:'Pide volver a La menor, y al volver empieza otra vez.',v:{m:'apc',mode:'beat',sel:7,hl:['5:4','1:1','8:2','8:4','8:7']},on:['k','b','o','s']}],
- play:[{n:'Cambiar una nota de un acorde',v:{m:'apc',mode:'beat',sel:7,hl:['1:1','8:1','8:3','8:5']},x:'Mantén el paso y pulsa las teclas nuevas. Prueba a dejar solo dos.'},D_VOL,D_FIL],soltar:'Deja la progresión dando vueltas y busca qué acorde duele más.',
- th:{t:'Progresiones e inversiones',x:'Una progresión es un viaje entre acordes: aquí, primero, sexto, tercero y séptimo grado. Invertir es tocar las mismas notas en otro orden para que los dedos se muevan poco. A saltos suena a bloques; cercanos, a una sola niebla que cambia.',vs:[{n:'Dos acordes',p:{k:K,s:CH},pad:1},{n:'Cuatro, a saltos',p:{k:K,s:{0:[0,2,4],16:[5,7,9],32:[2,4,6],48:[6,8,10]}},pad:1},{n:'Cuatro, cercanos',p:{k:K,s:PRO},pad:1}]}},
-{t:'Tu propio sonido',b:2,obj:'Dejar de usar presets tal como vienen.',bpm:150,pat:{k:K,b:B,s:MEL},syn:{q:1,i:1.2,a:.12,r:1.6},
- steps:[
-  {x:'Elige en el FM-1 un preset que casi te guste.',d:'Gira PRESETS. Sin FM-1, usa Vidrio FM en Cripta y trabaja con SHIFT y los faders 5 y 6.',v:{m:'fm',hl:['PRESETS']},on:['s']},
-  {x:'Pulsa EDIT y elige el operador 2.',d:'Es la segunda tecla negra. El operador 2 no suena: deforma al que suena.',v:{m:'fm',hl:['EDIT','TECLAS']}},
-  {x:'Baja su nivel hasta que el sonido se apague, y vuelve a subirlo.',d:'Pasa página con SELECT hasta Out Level y usa KNOB3. Poco es suave; mucho, agresivo.',v:{m:'fm',hl:['SELECT','KNOB3']},on:['s']},
-  {x:'Cambia su proporción.',d:'En la página de afinación, Coarse con KNOB2. 1 es cálido, 2 hueco, los altos son metal.',v:{m:'fm',hl:['SELECT','KNOB2']}},
-  {x:'Dale forma con ENV.',d:'KNOB1 es el ataque y KNOB4 la salida. Ataque corto golpea; largo, aparece.',v:{m:'fm',hl:['ENV','KNOB1','KNOB4']},on:['k','s']},
-  {x:'Mantén SAVE y guárdalo con tu nombre.',d:'Ya no es un preset. Es tuyo.',v:{m:'fm',hl:['SAVE']},on:['k','b','s']}],
- play:[{n:'Nivel del operador 2',v:{m:'fm',hl:['EDIT','SELECT','KNOB3']},x:'En EDIT, operador 2, Out Level. Es el brillo del sonido.'},{n:'Ataque y salida',v:{m:'fm',hl:['ENV','KNOB1','KNOB4']},x:'En ENV: del golpe a la niebla con dos mandos.'},D_VOL],soltar:'Una sola melodía de tres notas. Lo único que cambia es el timbre.',
- th:{t:'Qué es un timbre',x:'La misma nota puede ser un golpe, una campana o un suspiro. Cambian tres cosas: cuántos armónicos tiene, si encajan entre sí y cómo aparecen y se van. Con eso se construye cualquier sinte.',vs:[{n:'Casi sin deformar',p:{s:MEL},syn:{q:1,i:.15,a:.003,r:1}},{n:'Mucho brillo',p:{s:MEL},syn:{q:1,i:4.5,a:.003,r:.7}},{n:'Campana',p:{s:MEL},syn:{q:3.5,i:2.4,a:.002,r:1.5}},{n:'Aparece despacio',p:{s:MEL},syn:{q:2,i:1.3,a:.35,r:1.4}}]}},
-{t:'El recorrido',b:2,obj:'Aguanta, se agrieta, cae.',bpm:150,pat:{k:K,b:B,h:H,o:O,p:E5r,s:PRO},pad:1,
- steps:[
-  {x:'Haz tres patrones: aguanta, se agrieta, cae.',d:'Con DUPL partes siempre del anterior. Cambia dos cosas en cada uno, no más.',v:{m:'apc',mode:'pattern',side:7,hl:['3:3','1:1','1:2','1:3']},on:['k','b']},
-  {x:'Aguanta: solo máscara.',d:'Bombo, nota y contratiempo.',v:{m:'apc',mode:'pattern',side:7,hl:['1:1']},on:['k','b','o']},
-  {x:'Se agrieta: entra algo que no debería.',d:'Los cinco golpes, tu sonido o media melodía.',v:{m:'apc',mode:'pattern',side:7,hl:['1:2']},on:['k','b','o','p']},
-  {x:'Cae: la máscara desaparece.',d:'Sin bombo. Los acordes y la melodía, solos.',v:{m:'apc',mode:'pattern',side:7,hl:['1:3']},on:['s','p']}],
- play:[{n:'Cambiar de patrón',v:{m:'apc',mode:'pattern',side:7,hl:['1:1','1:2','1:3']},x:'Pulsa el siguiente: entra solo cuando termina el que suena.'},D_FIL,D_VOL],soltar:'Recorre los tres patrones de principio a fin, tres veces seguidas y sin parar. Si te equivocas, repite el error: ya es una decisión.',
- th:{t:'Forma',x:'Una pieza es un cambio que tarda en llegar. La tuya siempre tiene los mismos tres momentos; lo que varía es cuánto aguantas antes de que se rompa.',vs:[{n:'Aguanta',p:{k:K,b:B,o:O}},{n:'Se agrieta',p:{k:K,b:B,o:O,p:E5r},crush:.5},{n:'Cae',p:{s:CH,p:E5r},pad:1}]}},
-{t:'La toma',b:2,obj:'Mezclarla, grabarla entera y terminarla.',bpm:150,pat:{k:K,b:B,h:H,o:O,p:E5r,s:PRO},pad:1,take:1,
- steps:[
-  {x:'Baja todos los faders y sube solo KICK, hasta el 70 %.',d:'El bombo es la medida: todo lo demás se ajusta a él.',v:{m:'apc',mode:'beat',fader:1},on:['k']},
-  {x:'Sube ACID hasta que lo eches de menos al silenciarlo.',d:'Si al quitarlo no pasa nada, falta. Si tapa el bombo, sobra.',v:{m:'apc',mode:'beat',fader:2,bottom:[2]},on:['k','b']},
-  {x:'Sube los hats muy poco, y luego SYN con Sidechain en Suave.',d:'Sidechain está en Sonidos: el sinte se agacha con cada bombo y le deja sitio.',v:{m:'apc',mode:'beat',fader:[5,6,8]},on:['k','b','h','o','s']},
-  {x:'Lee tu frase de hoy en voz alta y toca. Una sola toma.',d:'Grabar audio en Cripta y, si suena el FM-1 por la Focusrite, una pista armada en Ableton.',v:{m:'apc',mode:'pattern',side:7,hl:['1:1','1:2','1:3']},on:['k','b','o']},
-  {x:'Ciérrala en Ableton.',d:'Recorta el principio y el final, comprueba que nada llega a rojo y exporta un WAV.',v:{m:'txt',rows:['Recortar','Revisar el nivel','Exportar en WAV']}}],
- play:[D_MUT,D_FIL,D_VOL],soltar:'Esta es la pieza. De 3 a 4 minutos.',
- th:{t:'Graves, medios y agudos',x:'Mezclar es repartir el sitio. Los graves llevan el peso y solo cabe uno a la vez; los medios son la voz; los agudos, el filo. Escucha cada zona y luego una pieza de ejemplo entera, de poco más de un minuto.',vs:[{n:'Solo graves',p:{k:K,b:B,h:H,o:O,s:CH},pad:1,band:'low'},{n:'Solo medios',p:{k:K,b:B,h:H,o:O,s:CH},pad:1,band:'mid'},{n:'Solo agudos',p:{k:K,b:B,h:H,o:O,s:CH},pad:1,band:'high'},{n:'Pieza de ejemplo',piece:1,p:{k:K,b:B+'..f...ff..f...f.',h:H,o:O,p:E5r,s:CH},pad:1}]}}
+{t:'Una sola nota',b:0,obj:'El suelo: un bombo, una nota y diez minutos.',pat:{k:K,b:B},steps:[...nuevo(0),
+  {x:'Vuelve a BEAT y elige KICK.',d:'La tercera fila elige la pista que vas a escribir.',v:v({side:3,hl:['3:1']})},
+  {x:'Marca el bombo en los pasos 1, 5, 9 y 13.',d:'Las dos primeras filas son los 16 pasos del compás.',v:beat(0,st(1,5,9,13)),on:['k']},
+  {x:'Elige ACID y pon cinco golpes, todos con la misma nota.',d:'Ninguno encima del bombo. Estos son un ejemplo: busca los tuyos.',v:beat(1,['3:2',...st(...pos(B))]),on:['k','b']}],
+ play:[D_FIL,D_MUT,D_REV],soltar:'Toca solo estas tres cosas. Cuando te aburras, sigue: lo tuyo suele aparecer después.',
+ th:{t:'Repetir también es decir algo',x:'Si nada cambia, el oído deja de escuchar la nota y empieza a escuchar el sonido. Por eso un filtro que se abre muy despacio emociona más que una nota nueva.',o:'Estudio. Con 20 oyentes de trance, repetir acordes ayudaba a disfrutar, y gustaba más un punto medio de complejidad (Agres y otros, 2017).',vs:[{n:'Cinco notas',p:{k:K,b:'..a...cd..h...f.'}},{n:'Una nota',p:{k:K,b:B}},{n:'Una nota y el filtro',p:{k:K,b:B},auto:1}]}},
+{t:'Subir sin salir',b:0,obj:'Las notas: un arpegio que siempre vuelve.',pat:{k:K,b:B,s:UP},steps:[
+  {x:'Duplica tu patrón de Vacío.',d:'En PATRÓN, el pad DUPL lo copia al siguiente hueco libre.',v:pat('3:3'),on:['k','b']},
+  {x:'Elige un sonido frágil para SYN.',d:'En Sonidos, prueba Vidrio FM. Con el FM-1, busca una campana girando PRESETS.',v:fmv('PRESETS')},DOS,
+  {x:'Compás C1: escribe La menor, nota a nota.',d:'Con SYN elegida, mantén el paso y pulsa su tecla en la última fila: paso 3, tecla 1; paso 7, tecla 3; paso 11, tecla 5; paso 15, tecla 8.',v:beat(7,['5:1',...st(3,7,11,15),'8:1','8:3','8:5','8:8']),on:['k','s']},
+  {x:'Compás C2: lo mismo con Fa.',d:'Los mismos pasos. Teclas 1, 3, 6 y 8: solo cambia una.',v:beat(7,['5:2',...st(3,7,11,15),'8:1','8:3','8:6','8:8']),on:['k','b','s']}],
+ play:[D_VOL,D_FIL,D_MUT],soltar:'Deja que dé vueltas. No le busques final.',
+ th:{t:'Acorde y arpegio',x:'Un acorde son tres notas de la escala, saltando una cada vez. Un arpegio es ese mismo acorde tocado nota a nota. La menor y Fa comparten dos notas: por eso el cambio se nota sin romper nada.',o:'Género. Cerca del 80 % de la electrónica analizada tira a menor (Faraldo, 2018). Que suba y no salga lo has puesto tú.',vs:[{n:'Acordes quietos',p:{k:K,s:AF},pad:1},{n:'Arpegio que vuelve',p:{k:K,s:UP}},{n:'El mismo, en mayor',p:{k:K,s:UP},major:1}]}},
+{t:'Lejos',b:0,obj:'La distancia: alejarlo todo y grabarlo.',pat:{k:K,b:B,s:UP},x:2,take:1,steps:[
+  {x:'Abre tu patrón con el arpegio.',d:'No escribas nada nuevo.',v:pat('1:1','1:2'),on:['k','b','s']},
+  {x:'Aléjalo: SHIFT y el séptimo fader hacia arriba.',d:'Es la reverb. Mejor pasarse que quedarse corto.',v:v({shift:1,fader:7}),on:['s']},
+  {x:'Oscurécelo: SHIFT y el quinto fader casi abajo.',d:'Es el filtro. Quita brillo hasta que parezca que suena en otra habitación.',v:v({shift:1,fader:5}),on:['k','b','s']}],
+ play:[D_REV,D_FIL,D_MUT],soltar:'Una toma de tres minutos. Aleja y acerca el arpegio, sin prisa.',
+ th:{t:'Qué hace la reverb',x:'La reverb es el tamaño del sitio donde suena algo. Poca, y lo tienes delante. Mucha, y está lejos y ya ha pasado. El filtro ayuda: lo lejano pierde primero los agudos.',o:'Estudio. Las reverbs largas empujan hacia la calma, el misterio y la tristeza (Mo y Horner).',vs:[{n:'Delante',p:{k:K,s:UP},x:0},{n:'Lejos',p:{k:K,s:UP},x:2}]}},
+{t:'Contratiempo',b:1,obj:'El suelo: un bombo fuerte y algo que no encaja.',pat:{k:K,b:B,o:O,p:E5r},steps:[...nuevo(1),
+  {x:'Bombo en 1, 5, 9 y 13, bien fuerte. Y cinco golpes de ACID.',d:'Como en el Vacío, pero más rápido. El bombo es lo que te sostiene.',v:beat(0,['3:1',...st(1,5,9,13)]),on:['k','b']},
+  {x:'Añade OHAT en 3, 7, 11 y 15.',d:'Es el contratiempo: justo a medio camino entre dos bombos.',v:beat(5,['3:6',...st(3,7,11,15)]),on:['k','b','o']},
+  {x:'Entra en EUCLID y pulsa dos veces la quinta columna de TOM.',d:'La primera reparte cinco golpes. La segunda los gira.',v:{m:'apc',mode:'euclid',side:8,hl:['2:5']},on:['k','b','o','p']}],
+ play:[D_ROT,D_MUT,D_FIL],soltar:'Busca el giro que te descoloque sin dejar de bailar.',
+ th:{t:'Pulso y contratiempo',x:'El bombo divide el compás en cuatro. Los cinco golpes casi nunca caen con él, y el oído se queda buscando el encaje. De esa búsqueda sale el movimiento.',o:'Estudio. Las ganas de moverse son máximas con una síncopa media: ni plana ni caótica (Witek y otros, 2014).',vs:[{n:'Plano',p:{k:K,p:'..x...x...x...x.'}},{n:'Cinco contra cuatro',p:{k:K,p:E5r}},{n:'Demasiado',p:{k:K,p:'.xx..x.xx.x.xx.x',c:'...x..x..x.....x'}}]}},
+{t:'Notas que caen',b:1,obj:'Las notas: el mismo arpegio, hacia abajo.',pat:{k:K,b:B,o:O,s:DN},steps:[
+  {x:'Duplica tu patrón de Melancolía.',d:'En PATRÓN, el pad DUPL.',v:pat('3:3'),on:['k','b','o']},DOS,
+  {x:'Compás C1, La menor: teclas 8, 5, 3 y 1.',d:'Con SYN elegida, mantén el paso 3, 7, 11 y 15, y pulsa cada tecla en ese orden.',v:beat(7,['5:1',...st(3,7,11,15),'8:8','8:5','8:3','8:1']),on:['k','s']},
+  {x:'Compás C2, Fa: teclas 8, 6, 3 y 1.',d:'Los mismos pasos.',v:beat(7,['5:2',...st(3,7,11,15),'8:8','8:6','8:3','8:1']),on:['k','b','o','s']},
+  {x:'Quita una nota de cada compás.',d:'La que menos te duela. El hueco también cae.',v:beat(7,[...st(3,7,11,15)]),on:['k','b','o','s']}],
+ play:[D_VOL,D_MUT,D_FIL],soltar:'Baja el bombo un momento y escucha las notas solas. Luego devuélvelo.',
+ th:{t:'Subir o bajar',x:'Son las mismas notas y los mismos acordes. Solo cambia el orden, y ya cuentan otra cosa. Compáralas y decide tú.',o:'Estudio débil. Hay una tendencia a oír más alegre lo que sube, pero pocos trabajos la confirman. Aquí manda tu oído.',vs:[{n:'Suben',p:{k:K,s:UP}},{n:'Bajan',p:{k:K,s:DN}},{n:'Quietas',p:{k:K,s:AF},pad:1}]}},
+{t:'Tu voz rota',b:1,obj:'La distancia: cerca, sucio y con tu voz.',pat:{k:K,b:B,o:O,s:DN,u:UV},x:1,drive:.85,take:1,steps:[
+  {x:'Graba con el móvil una frase tuya.',d:'La que quieras. Nadie va a entenderla.',v:txt('Notas de voz','Tres segundos','Cerca del micro')},
+  {x:'Pásala al portátil y arrástrala sobre Cripta.',d:'Se guarda en Sonidos, Mis samples. Ponla en la pista Perc.',v:pc('Mis samples','Pista: Perc','Usar en su pista')},
+  {x:'Recorta un trozo sin palabras enteras.',d:'Una sílaba, un respiro. Prueba también Invertir.',v:pc('Recorta los extremos','Invertir','Afinado: Fijo')},
+  {x:'Escríbela en 5, 8, 13 y 15.',d:'Con TOM elegida: es la pista de tu voz.',v:beat(6,['3:7',...st(5,8,13,15)]),on:['k','b','o','u']},
+  {x:'Sube el DRIVE hasta que se rompa, y baja un poco.',d:'SHIFT y el tercer fader. El sitio interesante está justo antes.',v:v({shift:1,fader:3}),on:['k','b','o','s','u']}],
+ play:[D_DRI,D_MUT,{n:'Repetir tu voz',v:beat(6,['3:7','4:4','4:6']),x:'Con su pista elegida, mantén un pad de la cuarta fila.'}],soltar:'Una toma de tres minutos. Que se sienta que alguien habla y no se entienda qué dice.',
+ th:{t:'Qué añade la distorsión',x:'Distorsionar es sumar armónicos: sonidos más agudos que no estaban. Todo parece más cerca y más fuerte sin subir el volumen. Carga aquí tu voz y escúchala dentro.',o:'Estudio. Cuanto más áspero es un sonido, más negativa se percibe su emoción (ponencia de 2025, con acordes de guitarra).',file:1,vs:[{n:'Limpio',p:{k:K,s:DN},x:0},{n:'Sucio',p:{k:K,s:DN},x:1},{n:'Con tu voz',p:{k:K,s:DN,u:UV},x:1}]}},
+{t:'Una línea que insiste',b:2,obj:'El suelo: rápido, y un bajo que no calla.',pat:{k:K,b:BA,h:H},steps:[...nuevo(2),
+  {x:'Bombo en 1, 5, 9 y 13.',d:'Aquí no se para nunca.',v:beat(0,['3:1',...st(1,5,9,13)]),on:['k']},
+  {x:'Con ACID, marca '+dice(pos(BA))+'.',d:'Muchos golpes, casi todos con la nota de casa.',v:beat(1,['3:2',...st(...pos(BA))]),on:['k','b']},
+  {x:'Sube una octava los pasos '+dice(pos(BA,'h'))+'.',d:'Mantén cada paso y pulsa la tecla 8 de la última fila. Es la misma nota, más arriba.',v:beat(1,[...st(...pos(BA,'h')),'8:8']),on:['k','b']},
+  {x:'Añade HAT en casi todos los pasos.',d:'Deja libres 3, 7, 11 y 15.',v:beat(4,['3:5',...st(...pos(H))]),on:['k','b','h']}],
+ play:[D_FIL,D_DRI,D_MUT],soltar:'No cambies ninguna nota. Todo lo que pase tiene que salir de los faders.',
+ th:{t:'La línea ácida',x:'Una línea ácida usa muy pocas notas. Los saltos de octava le dan ritmo sin añadir armonía, así que no te dice si es triste o alegre: solo empuja.',o:'Género. Muchas piezas de electrónica casi no definen un modo: solo una nota de casa (Faraldo, 2018).',vs:[{n:'Una sola nota',p:{k:K,b:'..aaa.aa.aa.a.aa'}},{n:'Con octavas',p:{k:K,b:BA}},{n:'Con melodía',p:{k:K,b:'..ace.fa.hd.c.be'}}]}},
+{t:'El filtro es la melodía',b:2,obj:'Las notas: no las hay. Se mueve el sonido.',pat:{k:K,b:BA,h:H,o:O},steps:[
+  {x:'Duplica tu patrón de Caos y añade OHAT en 3, 7, 11 y 15.',d:'Justo en los huecos que dejó HAT.',v:beat(5,['3:6',...st(3,7,11,15)]),on:['k','b','h','o']},
+  {x:'Cierra el filtro del todo: SHIFT y el quinto fader abajo.',d:'El bajo se queda en un zumbido.',v:v({shift:1,fader:5}),on:['k','b']},
+  {x:'Ábrelo durante ocho compases, sin pararte.',d:'Cuenta: son 32 bombos. Lento de verdad.',v:v({shift:1,fader:5}),on:['k','b','h','o']},
+  {x:'Sube el DRIVE cuando esté abierto.',d:'SHIFT y el tercer fader. Las dos manos a la vez.',v:v({shift:1,fader:[3,5]}),on:['k','b','h','o']}],
+ play:[D_FIL,D_DRI,D_ROLL],soltar:'Abre y cierra tres veces. Cada vez, un poco más sucio que la anterior.',
+ th:{t:'Se mueve el sonido, no la nota',x:'Un filtro abre o tapa los agudos. Moverlo despacio sobre algo que se repite hace de melodía. El oído sigue ese viaje igual que seguiría una voz.',o:'Género. Es la base del acid. Y es tu regla: el patrón se queda quieto y se mueve el sonido.',vs:[{n:'Quieto',p:{k:K,b:BA}},{n:'Muy lento',p:{k:K,b:BA},auto:1},{n:'Lento y sucio',p:{k:K,b:BA},auto:1,drive:1}]}},
+{t:'Romperlo todo',b:2,obj:'La distancia: encima de ti, hasta soltarte.',pat:{k:K,b:BA,h:H,o:O,u:UV},drive:.9,crush:.5,take:1,steps:[
+  {x:'Trae tu voz rota al Caos, o cualquier ruido.',d:'En la pista Perc, en 5, 8, 13 y 15.',v:beat(6,['3:7',...st(5,8,13,15)]),on:['k','b','h','u']},
+  {x:'Practica CRUSH y FRENO en el modo FX.',d:'Mantén el pad y suelta. CRUSH ensucia todo; FRENO lo hunde.',v:{m:'apc',mode:'fx',side:6,hl:['4:1','4:4']},on:['k','b','h','o','u']},
+  {x:'Practica quitar el bombo cuatro compases y devolverlo.',d:'El primer botón de abajo. Al volver parece más grande, y es el mismo.',v:v({bottom:[1]}),on:['b','h','o','u']}],
+ play:[D_CRU,D_FRE,D_MUT],soltar:'Una toma de tres minutos. Hoy está permitido que suene mal.',
+ th:{t:'Quitar pesa más que poner',x:'La tensión no se consigue añadiendo, sino retirando algo que el cuerpo ya esperaba. Y soltarla es devolverlo.',o:'Género. Y tuyo: para ti el Caos no agobia, libera.',vs:[{n:'Siempre todo',p:{k:K,b:BA,h:H,o:O}},{n:'Se va el bombo y vuelve',p:{k:K,b:BA,h:H,o:O},bars:n=>n%8>=4?['h','o','b']:null}]}},
+{t:'Quieto y corriendo',b:3,obj:'El suelo: el ritmo partido.',pat:{k:K2,c:SN,h:HC,b:BC},steps:[...nuevo(3),
+  {x:'KICK en 1 y 11.',d:'El segundo bombo llega tarde. De ahí sale la sensación de correr.',v:beat(0,['3:1',...st(1,11)]),on:['k']},
+  {x:'SNR en 5 y 13.',d:'La caja marca el paso. Con esto ya es drum and bass.',v:beat(2,['3:3',...st(5,13)]),on:['k','c']},
+  {x:'HAT en los pasos impares.',d:'1, 3, 5, 7, 9, 11, 13 y 15. Muy bajos de volumen.',v:beat(4,['3:5',...st(1,3,5,7,9,11,13,15)]),on:['k','c','h']},
+  {x:'ACID en 3, 7 y 15, siempre la misma nota.',d:'Elige un bajo redondo, como Reese. Pocas notas: el bajo está quieto.',v:beat(1,['3:2',...st(3,7,15)]),on:['k','c','h','b']}],
+ play:[D_MUT,D_FIL,D_REV],soltar:'Quita y pon los hats. Busca el punto en que todo corre y tú no.',
+ th:{t:'El mismo tempo, dos velocidades',x:'Las dos primeras opciones van exactamente al mismo tempo. Con una caja por compás el cuerpo siente la mitad. Con dos, corre. Cambias de emoción sin tocar los BPM.',o:'Tuyo. Los estudios asocian la paz con lo lento. Tu calma es rápida, y manda tu oído.',vs:[{n:'A la mitad',p:{k:KH,c:SH,h:HC}},{n:'Corriendo',p:{k:K2,c:SN,h:HC}},{n:'Bombo recto',p:{k:K,h:HC}}]}},
+{t:'Acordes que recuerdan',b:3,obj:'Las notas: acordes largos con séptima.',pat:{k:K2,c:SN,h:HC,b:BC,s:A7},pad:1,steps:[
+  {x:'Duplica tu patrón de Calma y alárgalo a dos compases.',d:'DUPL en PATRÓN; luego, en BEAT, el pad 2 C.',v:v({side:3,hl:['5:6']}),on:['k','c','h','b']},
+  {x:'Busca un pad: un sonido que aparezca despacio.',d:'En Cripta, Niebla. En el FM-1, gira PRESETS; luego ENV, y sube ataque (KNOB1) y salida (KNOB4).',v:fmv('PRESETS','ENV','KNOB1','KNOB4')},
+  {x:'Compás C1, La menor 7: teclas 1, 3, 5 y 7.',d:'Con SYN elegida, mantén el paso 1 y púlsalas.',v:beat(7,['5:1','1:1','8:1','8:3','8:5','8:7']),on:['k','c','s']},
+  {x:'Compás C2, Fa mayor 7: teclas 1, 3, 5 y 6.',d:'Solo se mueve un dedo.',v:beat(7,['5:2','1:1','8:1','8:3','8:5','8:6']),on:['k','c','h','b','s']}],
+ play:[D_VOL,D_REV,D_FIL],soltar:'Deja los acordes quietos. Lo único que se mueve es lo que hay debajo.',
+ th:{t:'La séptima',x:'Una séptima es una cuarta nota encima del acorde. Mezcla algo triste con algo que no lo es, y suena a recuerdo. Escucha también la tercera opción: es la más luminosa.',o:'Estudio. Con 269 oyentes, un solo acorde ya sugería emociones distintas, y el de séptima mayor transmitía nostalgia (Lahdelma y Eerola, 2016).',vs:[{n:'Sin séptima',p:{k:K2,c:SN,s:AF},pad:1},{n:'Con séptima',p:{k:K2,c:SN,s:A7},pad:1},{n:'La menor 7 y Do mayor 7',p:{k:K2,c:SN,s:{0:[0,2,4,6],16:[1,2,4,6]}},pad:1}]}},
+{t:'Tu calma',b:3,obj:'La distancia: lejos, y una toma entera.',pat:{k:K2,c:SN,h:HC,b:BC,s:A7},pad:1,x:2,take:1,steps:[
+  {x:'Aleja los acordes: SHIFT y el séptimo fader.',d:'Es la reverb. El ritmo se queda cerca; los acordes, no.',v:v({shift:1,fader:7}),on:['s']},
+  {x:'Baja SYN hasta que casi no se note.',d:'Si al silenciarlo lo echas de menos, está en su sitio.',v:v({fader:8}),on:['k','c','h','b','s']},
+  {x:'Practica dejar los acordes solos y devolver el ritmo de golpe.',d:'Con los botones de abajo.',v:v({bottom:[1,2,3,5]}),on:['s']}],
+ play:[D_MUT,D_VOL,D_FIL],soltar:'Una toma de tres minutos. Empieza solo con los acordes y deja entrar el ritmo cuando te lo pida el cuerpo.',
+ th:{t:'Contraste',x:'Algo parece quieto solo si al lado hay algo que corre. Si quitas el ritmo, los mismos acordes suenan a otra cosa.',o:'Tuyo. Es la idea que sostiene tu Calma.',vs:[{n:'Solo acordes',p:{s:A7},pad:1,x:2},{n:'Con el ritmo',p:{k:K2,c:SN,h:HC,b:BC,s:A7},pad:1,x:2}]}},
+{t:'El viaje',b:4,obj:'La pieza entera: Vacío, Melancolía, Caos y Calma.',pat:{k:K2,c:SN,h:HC,b:BC,s:A7},pad:1,x:2,piece:1,take:1,steps:[
+  {x:'Haz cuatro patrones seguidos, los cuatro a {bpm} BPM.',d:'El tempo no cambia en toda la pieza. Copia en ellos lo que ya tienes de cada emoción.',v:pat('1:5','1:6','1:7','1:8')},
+  {x:'Vacío: bombo en 1, caja en 9 y el arpegio que sube.',d:'Va al mismo tempo, pero el cuerpo lo siente a la mitad.',v:beat(0,['3:1','3:3','3:8',...st(1,9)])},
+  {x:'Melancolía: bombo en 1 y 9, notas que bajan y drive.',d:'El bombo recto empieza a empujar.',v:beat(0,['3:1','3:8',...st(1,9)])},
+  {x:'Caos: bombo en 1, 5, 9 y 13, la línea ácida y ninguna nota.',d:'A esta velocidad, el bombo recto ya es otra cosa.',v:beat(0,['3:1','3:2',...st(1,5,9,13)])},
+  {x:'Calma: ritmo partido y acordes con séptima.',d:'Tu patrón de Calma, tal cual.',v:beat(0,['3:1','3:3','3:8',...st(1,11)])},
+  {x:'Practica los dos cambios.',d:'Hacia el Caos, poco a poco: sube drive y filtro sin que se note. Hacia la Calma, de golpe: apaga todos los botones de abajo un compás, pulsa el patrón de Calma y enciéndelos a la vez.',v:v({bottom:[1,2,3,4,5,6,7,8]})},
+  {x:'Mezcla: primero KICK, luego ACID y al final SYN.',d:'El bombo es la medida. Si al quitar algo no lo echas de menos, le falta volumen. Si tapa el bombo, le sobra.',v:v({fader:[1,2,8]})}],
+ play:[{n:'Cambiar de emoción',v:pat('1:5','1:6','1:7','1:8'),x:'Pulsa el siguiente patrón: entra solo cuando termina el que suena.'},D_FIL,D_MUT],soltar:'De tres a cuatro minutos, de una vez. Luego, en Ableton, recorta el principio y el final, comprueba que nada llega a rojo y exporta en WAV.',
+ th:{t:'La forma',x:'Una pieza es un cambio que tarda en llegar. La tuya no sube para explotar: acelera para descansar. Escucha un ejemplo entero, de algo menos de un minuto.',o:'Tuyo. Sale de tus respuestas: el Caos libera, y el final es la Calma.',vs:[{n:'Oír el viaje',piece:1,p:{k:K2,c:SN,h:HC,b:BC,s:A7},pad:1}]}}
 ];
-S[2].pat.b='..aa..aa.aa..aa.';
-const MO=[{n:'Abrir',m:5,x:'Escribe qué tapas hoy.'},{n:'Soltar',m:25,x:'Monta y toca sin corregir.'},{n:'Elegir',m:15,x:'Escucha y busca el minuto.'},{n:'Cerrar',m:15,x:'Guarda y apunta.'}];
+const VIAJE=[{n:8,p:{k:KH,c:SH,s:UP},x:2,cut:.2},{n:8,p:{k:KM,b:B,o:O,s:DN},x:1,drive:.6,cut:.35},{n:8,p:{k:K,b:BA,h:H,o:O},x:0,drive:.9,cut:.35,rise:.5,cr:7},{n:1,p:{}},{n:15,p:{k:K2,c:SN,h:HC,b:BC,s:A7},x:2,pad:1,cut:.3},{n:2,p:{s:A7},x:2,pad:1}];
+const TEX=['Limpio','Sucio','Lejos','Gastado'];
+const MO=[{n:'Tocar',m:35,x:'Monta y toca sin corregir.'},{n:'Escuchar',m:15,x:'Busca el momento.'},{n:'Guardar',m:10,x:'Apunta qué pasaba.'}];
+const OLD=['Una sola nota','Cinco contra cuatro','Ensuciar','Tres minutos con mutes','Tres notas tristes','Dos acordes largos','Un sonido de tu día','Las dos capas','Cuatro acordes','Tu propio sonido','El recorrido','La toma'];
 
 /* ---------- the instruments, explained ---------- */
 const TR=['KICK','ACID','SNR','CLAP','HAT','OHAT','TOM','SYN'],SIDE=['PLAY','REC','BEAT','TECLAS','DRUMS','FX','PATRÓN','EUCLID'],SIDES=['NUEVO','TÓN +','TÓN −','ESCALA','SONIDO','','','BORRAR'],
@@ -255,16 +262,20 @@ const FIX=[['No suena nada','Mira el volumen del ordenador, el fader MASTER y si
 ['El APC cambia de modo solo','No uses SHIFT con FX ni con PATRÓN: son atajos del propio aparato.']];
 
 /* ---------- state, kept in this browser ---------- */
-const $=(s,e=document)=>e.querySelector(s),KEY='mascara:v1',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let D={log:[],run:null,soft:0};
-const read=o=>{if(!o||!Array.isArray(o.log))return null;return{log:o.log.filter(e=>e&&typeof e==='object').map(e=>({s:Math.max(0,Math.min(12,e.s|0)),a:String(e.a||''),m:String(e.m||''),q:String(e.q||''),d:String(e.d||''),k:!!e.k})),run:o.run&&S[o.run.s]?{s:o.run.s|0,k:!!o.run.k,ph:Math.min(3,o.run.ph|0),st:o.run.st|0,go:!!o.run.go,end:+o.run.end||0,a:String(o.run.a||''),m:String(o.run.m||''),q:String(o.run.q||'')}:null}};
-try{D=read(JSON.parse(localStorage.getItem(KEY)))||D}catch(e){}
+const $=(s,e=document)=>e.querySelector(s),KEY='mascara:v2',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const N=S.length,em0=()=>EMO.map(e=>({bpm:e.bpm,x:e.x}));let D={v:2,log:[],run:null,em:em0()};
+// entries from the first version keep their old title and do not count as progress here
+const read=o=>{if(!o||!Array.isArray(o.log))return null;const old=o.v!==2;return{v:2,log:o.log.filter(e=>e&&typeof e==='object').map(e=>{const s=Math.max(0,Math.min(N-1,e.s|0));return{s,t:String(e.t||(old?OLD[s]||'':S[s].t)),old:old||!!e.old,a:String(e.a||''),m:String(e.m||''),q:String(e.q||''),f:String(e.f||''),d:String(e.d||''),k:!!e.k}}),
+ em:EMO.map((e,i)=>{const z=(!old&&Array.isArray(o.em)&&o.em[i])||{};return{bpm:Math.max(60,Math.min(200,Math.round(+z.bpm)||e.bpm)),x:[0,1,2,3].includes(z.x)?z.x:e.x}}),
+ run:!old&&o.run&&S[o.run.s]?{s:o.run.s|0,k:!!o.run.k,ph:Math.max(0,Math.min(2,o.run.ph|0)),st:o.run.st|0,go:!!o.run.go,end:+o.run.end||0,m:String(o.run.m||''),q:String(o.run.q||''),f:String(o.run.f||'')}:null}};
+try{D=read(JSON.parse(localStorage.getItem(KEY)))||read(JSON.parse(localStorage.getItem('mascara:v1')))||D}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('Este navegador no deja guardar. Copia tu cuaderno antes de cerrar.')}};
-const done=i=>D.log.some(e=>e.s===i&&!e.k),nextS=()=>{const i=S.findIndex((x,i)=>!done(i));return i<0?11:i},count=()=>S.filter((x,i)=>done(i)).length;
+const done=i=>D.log.some(e=>e.s===i&&!e.k&&!e.old),of=b=>S.map((s,i)=>i).filter(i=>S[i].b===b),nextIn=b=>of(b).find(i=>!done(i))??of(b)[0],cnt=b=>of(b).filter(done).length;
+const bpmOf=b=>D.em[Math.min(3,b)].bpm,fill=(t,b)=>t.replace(/\{bpm\}/g,bpmOf(b)),snd=s=>({p:s.pat,pad:s.pad,x:s.x===undefined?0:s.b<4&&s.x===EMO[s.b].x?D.em[s.b].x:s.x,drive:s.drive,crush:s.crush,piece:s.piece,bpm:bpmOf(s.b)}),demo=b=>({...EMO[b].demo,...D.em[b]});
 let tt=0;function toast(x){let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.append(t)}t.textContent=x;clearTimeout(tt);tt=setTimeout(()=>t.remove(),3200)}
 
 /* ---------- sound ---------- */
-let C,mask,und,out,lp,crushN,bandF,dist,rev,nz,own=null,cur=null,stp=0,nxt=0;const Q=[];
+let C,uF,uW,uG,revG,wob=9,mask,und,out,lp,crushN,bandF,dist,rev,nz,own=null,cur=null,stp=0,nxt=0;const Q=[];
 const SC=[0,2,3,5,7,8,10],MA=[0,2,4,5,7,9,11],deg=(b,d,m)=>b+Math.floor(d/7)*12+(m?MA:SC)[((d%7)+7)%7],hz=m=>440*2**((m-69)/12);
 const G=v=>{const g=C.createGain();g.gain.value=v;return g},F=(t,f,q=.7)=>{const b=C.createBiquadFilter();b.type=t;b.frequency.value=f;b.Q.value=q;return b},chain=(...n)=>n.reduce((a,b)=>(a.connect(b),b));
 const curve=(k)=>{const c=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/511.5-1;c[i]=Math.tanh(k*x)/Math.tanh(k)}return c},steps=n=>{const c=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/511.5-1;c[i]=Math.round(x*n)/n}return c};
@@ -272,14 +283,14 @@ function audio(){
   if(C){if(C.state!=='running')C.resume();return}
   C=new(window.AudioContext||window.webkitAudioContext)();out=G(.56);const co=C.createDynamicsCompressor(),li=C.createDynamicsCompressor();co.threshold.value=-14;co.ratio.value=4;li.threshold.value=-4;li.ratio.value=20;li.attack.value=.001;li.release.value=.07;
   mask=G(1);und=G(1);crushN=C.createWaveShaper();bandF=F('allpass',800);bandF.b2=F('allpass',800);
-  const mix=G(1);mask.connect(mix);und.connect(mix);chain(mix,crushN,bandF,bandF.b2,co,F('highpass',30),G(.85),li,out,C.destination);
+  const mix=G(1);mask.connect(mix);uF=F('lowpass',18000);uW=C.createWaveShaper();uG=G(1);chain(und,uF,uW,uG,mix);revG=G(1);chain(mix,crushN,bandF,bandF.b2,co,F('highpass',30),G(.85),li,out,C.destination);
   dist=C.createWaveShaper();dist.curve=curve(3);dist.oversample='2x';lp=F('lowpass',500,11);chain(lp,dist,G(.42),mask);
   nz=C.createBuffer(1,C.sampleRate,C.sampleRate);{const d=nz.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
   const L=C.sampleRate*3|0,ir=C.createBuffer(2,L,C.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.min(1,i/900)*(1-i/L)**2.7}
-  const cv=C.createConvolver();cv.buffer=ir;rev=G(1);chain(rev,F('highpass',250),cv,F('lowpass',4500),G(.4),und);
+  const cv=C.createConvolver();cv.buffer=ir;rev=G(1);chain(rev,F('highpass',250),cv,F('lowpass',4500),G(.4),revG,und);
 }
 const noise=(t,d)=>{const s=C.createBufferSource();s.buffer=nz;s.loop=true;s.start(t,Math.random()*.5);s.stop(t+d);return s},env=(p,t,v,d)=>{p.setValueAtTime(.0001,t);p.exponentialRampToValueAtTime(v,t+.002);p.exponentialRampToValueAtTime(.0001,t+d)},osc=(ty,f,t,e,d=0)=>{const o=C.createOscillator();o.type=ty;o.frequency.setValueAtTime(f,t);o.detune.value=d;o.start(t);o.stop(e);return o};
-const SD=()=>60/150/4;
+const SD=()=>60/(cur?.bpm||150)/4;
 const V={
  k(t){const o=osc('sine',240,t,t+.34),a=G(0);o.frequency.exponentialRampToValueAtTime(50,t+.06);env(a.gain,t,.95,.26);const s=C.createWaveShaper();s.curve=curve(2.6);chain(o,a,s,G(.72),mask);const n=noise(t,.03),b=G(0);env(b.gain,t,.4,.014);chain(n,F('highpass',1800),b,mask);
    const r=osc('sine',52,t,t+.4),q=G(0);q.gain.setValueAtTime(.0001,t);q.gain.exponentialRampToValueAtTime(.2,t+.12);q.gain.exponentialRampToValueAtTime(.0001,t+.38);chain(r,q,mask);
@@ -289,7 +300,7 @@ const V={
  h(t){const n=noise(t,.06),b=G(0);env(b.gain,t,.55,.03);chain(n,F('highpass',8500),b,mask)},
  o(t){const n=noise(t,.22),b=G(0);env(b.gain,t,.55,.16);chain(n,F('highpass',7000),b,mask)},
  p(t){const o=osc('sine',250,t,t+.32),a=G(0);o.frequency.exponentialRampToValueAtTime(128,t+.09);env(a.gain,t,.55,.24);chain(o,a,und);const s=G(.35);a.connect(s);s.connect(rev)},
- s(t,ms,len,pad,y){if(y){ms.forEach(m=>{const f=hz(m),e=t+y.a+y.r+1.2,a=G(0),c=osc('sine',f,t,e),q=osc('sine',f*y.q,t,e),g=G(0);g.gain.setValueAtTime(f*y.q*y.i*(y.a>.05?.3:1),t);if(y.a>.05)g.gain.linearRampToValueAtTime(f*y.q*y.i,t+y.a);g.gain.setTargetAtTime(f*y.q*y.i*.12,t+y.a,y.r*.35);q.connect(g);g.connect(c.frequency);a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(.3,t+y.a);a.gain.setTargetAtTime(0,t+y.a+.02,y.r*.3);c.connect(a);a.connect(und);const h=G(.6);a.connect(h);h.connect(rev)});return}ms.forEach((m,i)=>{const f=hz(m),e=t+len+(pad?2.2:1.4),a=G(0),c=osc('sine',f,t,e,i%2?5:-5),q=osc('sine',f*(pad?2:3.5),t,e),g=G(0),w=osc('triangle',.5,t,e),wg=G(9);w.connect(wg);wg.connect(c.detune);
+ s(t,ms,len,pad,y){if(y){ms.forEach(m=>{const f=hz(m),e=t+y.a+y.r+1.2,a=G(0),c=osc('sine',f,t,e),q=osc('sine',f*y.q,t,e),g=G(0);g.gain.setValueAtTime(f*y.q*y.i*(y.a>.05?.3:1),t);if(y.a>.05)g.gain.linearRampToValueAtTime(f*y.q*y.i,t+y.a);g.gain.setTargetAtTime(f*y.q*y.i*.12,t+y.a,y.r*.35);q.connect(g);g.connect(c.frequency);a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(.3,t+y.a);a.gain.setTargetAtTime(0,t+y.a+.02,y.r*.3);c.connect(a);a.connect(und);const h=G(.6);a.connect(h);h.connect(rev)});return}ms.forEach((m,i)=>{const f=hz(m),e=t+len+(pad?2.2:1.4),a=G(0),c=osc('sine',f,t,e,i%2?5:-5),q=osc('sine',f*(pad?2:3.5),t,e),g=G(0),w=osc('triangle',.5,t,e),wg=G(wob);w.connect(wg);wg.connect(c.detune);
    if(pad){g.gain.setValueAtTime(f*.4,t);g.gain.linearRampToValueAtTime(f*1.4,t+.7);a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(.15,t+.3);a.gain.setTargetAtTime(0,t+len,.6)}
    else{g.gain.setValueAtTime(f*2.2,t);g.gain.exponentialRampToValueAtTime(f*.05,t+.5);env(a.gain,t,.3,1.1)}
    q.connect(g);g.connect(c.frequency);c.connect(a);a.connect(und);const h=G(pad?.9:.6);a.connect(h);h.connect(rev)})},
@@ -297,18 +308,18 @@ const V={
    [523,811,1327,1949].forEach((f,i)=>{const o=osc('square',f*rate*(1+i*.013),t,t+.5),a=G(0);env(a.gain,t,.1/(1+i*.4),.32-i*.05);chain(o,F('bandpass',1500*rate,1),a,und);const h=G(.5);a.connect(h);h.connect(rev)});const n=noise(t,.12),b=G(0);env(b.gain,t,.35,.08);chain(n,F('bandpass',900*rate,.8),b,und)}
 };
 const cut=v=>90*50**v;
-function setTone(s){dist.curve=curve(1+(s.drive??.35)*14);crushN.curve=s.crush?steps(s.crush>=1?3:7):null;const b=s.band;[bandF,bandF.b2].forEach((f,i)=>{f.type=b==='low'?'lowpass':b==='high'?'highpass':b==='mid'?(i?'lowpass':'highpass'):'allpass';f.frequency.value=b==='low'?140:b==='high'?4000:i?2200:300});lp.frequency.cancelScheduledValues(0);lp.frequency.setTargetAtTime(cut(s.cut??.42),C.currentTime,.03)}
+function setTone(s){const x=s.x||0,at=C.currentTime;uF.frequency.setTargetAtTime([18000,6500,1100,2600][x],at,.03);uW.curve=x===1?curve(5):null;uG.gain.setTargetAtTime([1,.5,1.5,1][x],at,.03);revG.gain.setTargetAtTime([.8,.5,2.6,1][x],at,.03);wob=x===3?55:9;dist.curve=curve(1+(s.drive??.35)*14);crushN.curve=s.crush?steps(s.crush>=1?3:7):null;const b=s.band;[bandF,bandF.b2].forEach((f,i)=>{f.type=b==='low'?'lowpass':b==='high'?'highpass':b==='mid'?(i?'lowpass':'highpass'):'allpass';f.frequency.value=b==='low'?140:b==='high'?4000:i?2200:300});lp.frequency.cancelScheduledValues(0);lp.frequency.setTargetAtTime(cut(s.cut??.42),C.currentTime,.03)}
 function play(key,s){const same=cur&&cur.key===key;stop();if(same)return;audio();setTone(s);cur={...s,key};stp=0;nxt=C.currentTime+.08;Q.length=0;mark()}
 function stop(){cur=null;Q.length=0;if(C){lp.frequency.cancelScheduledValues(0)}mark()}
 function mark(){document.querySelectorAll('[data-play]').forEach(b=>b.setAttribute('aria-pressed',!!cur&&b.dataset.play===cur.key))}
 const plen=p=>Math.max(16,...Object.values(p).map(v=>typeof v==='string'?v.length:(m=>m>31?64:m>15?32:16)(Math.max(...Object.keys(v).map(Number)))));
-function pieceBar(b){return b<16?{on:['k','b','o'],cut:.2+.25*b/16}:b<32?{on:['k','b','o','p','h'],cut:.45+.45*(b-16)/16,cr:b%4===3}:b<44?{on:['s','p'],cut:.2}:b<46?{on:['s']}:null}
+function pieceBar(b){let n=0;for(const s of VIAJE){if(b<n+s.n)return{s,i:b-n};n+=s.n}return null}
 setInterval(()=>{if(!C||!cur)return;while(cur&&nxt<C.currentTime+.13){
-  const p=cur.p,n=plen(p),i=stp%n,bar=Math.floor(stp/16);let on=cur.on||null;
-  if(stp%16===0){if(cur.piece){const b=pieceBar(bar);if(!b){stop();return}cur.on2=b.on;crushN.curve=b.cr?steps(6):null;if(b.cut)lp.frequency.setTargetAtTime(cut(b.cut),nxt,.4)}else if(cur.bars)cur.on2=cur.bars(bar)}
+  const bar=Math.floor(stp/16);let on=cur.on||null;
+  if(stp%16===0){if(cur.piece){const b=pieceBar(bar);if(!b){stop();return}if(!b.i){Object.assign(cur,{p:b.s.p,pad:b.s.pad,x:b.s.x,drive:b.s.drive,cut:b.s.cut,crush:0});setTone(cur)}if(b.s.rise)lp.frequency.setTargetAtTime(cut(b.s.cut+b.s.rise*b.i/b.s.n),nxt,.3);if(b.s.cr&&b.i===b.s.n-1)crushN.curve=steps(b.s.cr)}else if(cur.bars)cur.on2=cur.bars(bar)}
   if(cur.on2)on=cur.on2;
   if(cur.auto&&stp%4===0)lp.frequency.setTargetAtTime(cut(.46-.4*Math.cos(stp/128*2*Math.PI)),nxt,.12);
-  for(const k in p){if(on&&!on.includes(k))continue;const v=p[k];
+  const p=cur.p,n=plen(p),i=stp%n;for(const k in p){if(on&&!on.includes(k))continue;const v=p[k];
     if(k==='s'){const d=v[i%plen({s:v})];if(d){V.s(nxt,d.map(x=>deg(57,x,cur.major)),cur.pad?SD()*15:.2,cur.pad,cur.syn);Q.push({k,t:nxt,i})}continue}
     const ch=v[i%v.length];if(ch==='.')continue;if(k==='b')V.b(nxt,deg(33,ch.charCodeAt(0)-97,cur.major));else if(k==='u')V.u(nxt,cur.rate||1);else V[k](nxt);Q.push({k,t:nxt,i})}
   Q.push({k:'',t:nxt,i});stp++;nxt+=SD()}},25);
@@ -341,80 +352,83 @@ function fm(v={}){const el=document.createElement('div');el.className='dev fm';c
 function view(v,live){if(v.m==='apc')return apc(v,live);if(v.m==='fm')return fm(v);const el=document.createElement('div');
   if(v.m==='pc'){el.className='dev pc';el.innerHTML=`<div>Cripta 64, ${v.tab}</div>`+v.rows.map(r=>`<div>${r}</div>`).join('')}
   else{el.className='dev td';el.innerHTML=v.rows.map(r=>`<b>${r}</b>`).join('')}return el}
-function ring(p,key){const cv=document.createElement('canvas');cv.className='ring';cv.width=cv.height=640;cv.setAttribute('role','img');cv.setAttribute('aria-label','Rueda del compás: blanco, la máscara; rojo, lo de debajo');const x=cv.getContext('2d'),A={};for(const k in p.vs[0].p)A[k]=1;
-  const names={k:'Bombo',b:'Nota',c:'Clap',h:'Hat',o:'Hat abierto',p:'Tom',s:'Melodía',u:'Tuyo'};
+function ring(p,key,show){const cv=document.createElement('canvas');cv.className='ring';cv.width=cv.height=640;cv.setAttribute('role','img');cv.setAttribute('aria-label','Rueda del compás: blanco, la máscara; rojo, lo de debajo');const x=cv.getContext('2d'),A={};for(const k in p.vs[0].p)A[k]=1;
+  const names={k:'Bombo',b:'Nota',c:'Caja',h:'Hat',o:'Hat abierto',p:'Tom',s:'Melodía',u:'Tuyo'};
   onFrame(cv,()=>{const on=cur&&cur.key.startsWith(key)?cur:null,v=on||p.vs[p.show||0],q=v.p,ks=Object.keys(q),n=16,seg=on&&head>15?head>>4:0,act=on&&on.on2!==undefined&&on.on2;x.fillStyle='#000';x.fillRect(0,0,640,640);
-    ks.forEach((k,j)=>{const R=285-j*(ks.length>4?40:48),red='psu'.includes(k),mute=act&&!act.includes(k);x.strokeStyle='#555';x.lineWidth=2;x.beginPath();x.arc(320,320,R,0,7);x.stroke();
+    ks.forEach((k,j)=>{const R=285-j*(ks.length>4?40:48),red='psu'.includes(k),mute=act&&!act.includes(k);x.strokeStyle='#555';x.lineWidth=2;x.beginPath();x.arc(320,320,Math.max(30,R),0,7);x.stroke();
       for(let i=0;i<n;i++){const g=i+seg*16,h=k==='s'?q.s[g]:(q[k][g%q[k].length]!=='.');if(!h)continue;const a=i/n*2*Math.PI-Math.PI/2,b=on&&head%16===i&&C&&C.currentTime-(hit[k]||-9)<.14;x.fillStyle=red?'#ff2336':'#fff';x.globalAlpha=mute?.22:1;const s=b?21:13;x.beginPath();x.arc(320+Math.cos(a)*R,320+Math.sin(a)*R,s,0,7);x.fill();x.globalAlpha=1}});
     if(on&&head>=0){const a=(head%16)/n*2*Math.PI-Math.PI/2;x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.moveTo(320+Math.cos(a)*20,320+Math.sin(a)*20);x.lineTo(320+Math.cos(a)*308,320+Math.sin(a)*308);x.stroke()}});
   return cv}
-const legend=v=>{const n={k:'bombo',b:'nota del bajo',c:'palmada',h:'hat',o:'hat abierto',p:'tom',s:'melodía o acordes',u:'tu sonido'};return'Desde fuera: '+Object.keys(v.p).map(k=>'psu'.includes(k)?`<span class="red">${n[k]}</span>`:n[k]).join(', ')+'.'};
-function theory(i){const T=S[i].th,el=document.createElement('section');el.className='th';el.innerHTML=`<h3>${T.t}</h3><p>${T.x}</p>`;T.show=0;
+const legend=v=>{const n={k:'bombo',b:'nota del bajo',c:'caja',h:'hat',o:'hat abierto',p:'tom',s:'melodía o acordes',u:'tu sonido'};return'Desde fuera: '+Object.keys(v.p).map(k=>'psu'.includes(k)?`<span class="red">${n[k]}</span>`:n[k]).join(', ')+'.'};
+function theory(i){const T=S[i].th,el=document.createElement('section');el.className='th';el.innerHTML=`<h3>${T.t}</h3><p>${T.x}</p><p class="or"><b>De dónde sale</b> ${T.o}</p>`;T.show=0;
   if(T.file){const l=document.createElement('div');l.innerHTML='<label class="fb">Cargar mi sonido<input type="file" accept="audio/*,.wav,.mp3,.m4a"></label>';l.querySelector('input').onchange=async e=>{const f=e.target.files[0];if(!f)return;audio();try{own=await C.decodeAudioData(await f.arrayBuffer());toast('Cargado: ahora suena el tuyo')}catch(x){toast('Ese archivo no se puede leer. Prueba con WAV o MP3')}};el.append(l)}
-  const w=document.createElement('div');w.className='vs';T.vs.forEach((v,j)=>{const b=document.createElement('button');b.type='button';b.dataset.play='th'+i+'_'+j;b.textContent=v.n;b.onclick=()=>{T.show=j;lg.innerHTML=legend(v);play('th'+i+'_'+j,v)};w.append(b)});el.append(w);
+  const w=document.createElement('div');w.className='vs';T.vs.forEach((v,j)=>{const b=document.createElement('button');b.type='button';b.dataset.play='th'+i+'_'+j;b.textContent=v.n;b.onclick=()=>{T.show=j;lg.innerHTML=legend(v);play('th'+i+'_'+j,{bpm:bpmOf(S[i].b),...v})};w.append(b)});el.append(w);
   const lg=document.createElement('p');lg.className='sm mut';lg.innerHTML=legend(T.vs[0]);el.append(ring(T,'th'+i+'_'),lg);return el}
 /* pattern code for Cripta 64 */
-function code(i){const s=S[i],p=s.pat,n=plen(p),K='kb_chops'.split(''),t=Array.from({length:8},()=>[]),put=(tr,j,m,v=100)=>t[tr].push([j,1,v,m||[]]);
-  for(let j=0;j<n;j++){const g=k=>p[k]&&p[k][j%p[k].length]!=='.';if(g('k'))put(0,j);if(g('b'))put(1,j,[deg(33,p.b[j%p.b.length].charCodeAt(0)-97)]);if(g('h'))put(4,j);if(g('o'))put(5,j);if(g('p')||g('u'))put(6,j);if(p.s&&p.s[j])put(7,j,p.s[j].map(d=>deg(57,d)),90)}
-  return'CRIPTA:'+btoa(JSON.stringify({b:s.bpm,w:0,r:9,c:'Menor',s:['krumble','bacid','stech','chouse','h909','o909',p.u?'pmetal':'ptoml',s.pad?'ypad':'yglass'],n,t}))}
+function code(i){const s=S[i],p=s.pat,n=plen(p),t=Array.from({length:8},()=>[]),put=(tr,j,m,v=100)=>t[tr].push([j,1,v,m||[]]),dnb=s.b>2;
+  for(let j=0;j<n;j++){const g=k=>p[k]&&p[k][j%p[k].length]!=='.';if(g('k'))put(0,j);if(g('b'))put(1,j,[deg(33,p.b[j%p.b.length].charCodeAt(0)-97)]);if(g('c'))put(2,j);if(g('h'))put(4,j,null,dnb?60:100);if(g('o'))put(5,j);if(g('p')||g('u'))put(6,j);if(p.s&&p.s[j])put(7,j,p.s[j].map(d=>deg(57,d)),90)}
+  return'CRIPTA:'+btoa(JSON.stringify({b:bpmOf(s.b),w:0,r:9,c:'Menor',s:[...(dnb?['kdnb','breese','sdnb','chouse','hdnb','odnb']:['krumble','bacid','stech','chouse','h909','o909']),p.u?'pmetal':'ptoml',s.pad?'ypad':'yglass'],n,t}))}
 async function copy(x,ok){try{await navigator.clipboard.writeText(x);toast(ok)}catch(e){const a=document.createElement('textarea');a.value=x;a.setAttribute('aria-label','Texto para copiar');a.rows=4;$('main').prepend(a);a.focus();a.select();scrollTo(0,0);toast('Cópialo de la caja de arriba')}}
 
 /* ---------- screens ---------- */
-const main=$('main'),NAV=[['hoy','Hoy'],['camino','Camino'],['maquinas','Máquinas'],['teoria','Teoría'],['cuaderno','Cuaderno']];
+const main=$('main'),NAV=[['hoy','Hoy'],['camino','Caminos'],['maquinas','Máquinas'],['teoria','Teoría'],['cuaderno','Cuaderno']];
 $('nav').innerHTML=NAV.map(([a,b])=>`<button type="button" data-go="${a}">${b}</button>`).join('');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 let where='hoy',tick=0;
 function go(v){stop();where=v;const base=v.split('-')[0];document.body.classList.toggle('ses',base==='sesion');if(('#'+v)!==location.hash)history.replaceState(null,'','#'+v);
-  clearInterval(tick);main.innerHTML='';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.go===({sesion:'hoy',ficha:'camino'}[base]||base)));
-  (({hoy,camino,maquinas,teoria,cuaderno,sesion,ficha})[base]||hoy)(v.split('-')[1]);scrollTo(0,0)}
+  clearInterval(tick);main.innerHTML='';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.go===({sesion:'hoy',emo:'hoy',ficha:'camino'}[base]||base)));
+  (({hoy,camino,maquinas,teoria,cuaderno,sesion,ficha,emo})[base]||hoy)(v.split('-')[1]);scrollTo(0,0)}
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==where)go(h)});
 const html=x=>{const d=document.createElement('div');d.innerHTML=x;const f=document.createDocumentFragment();f.append(...d.childNodes);return f};
 
-function hoy(){const i=nextS(),s=S[i],n=count(),all=n===12,run=D.run;
-  main.append(html(`<section class="home"><div class="hero"></div><div class="tx">
-   <h1>${all?'Camino hecho':run?'Sigue donde estabas':s.t}</h1><p>${all?'Doce sesiones. Ahora elige tú: vuelve a empezar con otra pieza, o repite la que quieras desde Camino.':run?`${S[run.s].t}, momento ${MO[run.ph].n.toLowerCase()}.`:s.obj}</p>
-   <div class="row"><button type="button" class="r" id="go">${run?'Continuar':all?'Empezar otra pieza':'Empezar sesión '+(i+1)}</button>${run?'<button type="button" id="drop">Dejarla</button>':'<button type="button" id="soft">Solo 25 minutos</button>'}</div>
-   <div class="twelve" role="img" aria-label="${n} de 12 sesiones hechas">${S.map((x,j)=>`<i class="${done(j)?'d b'+x.b:j===i?'n':''}"></i>`).join('')}</div><p class="sm mut">${n} de 12 sesiones${D.log.filter(e=>e.k).length?`, y ${D.log.filter(e=>e.k).length} de soltura`:''}.</p>
-   <button type="button" data-play="hoy" id="hear" style="justify-self:start">Oír adónde vas a llegar</button></div></section>`));
-  $('.hero').append(ring({vs:[{p:s.pat}]},'hoy'));$('#hear').onclick=()=>play('hoy',{p:s.pat,pad:s.pad,syn:s.syn,auto:1});
-  $('#go').onclick=()=>{if(!D.run)begin(all?0:i,false);go('sesion')};if($('#soft'))$('#soft').onclick=()=>{begin(i,true);go('sesion')};if($('#drop'))$('#drop').onclick=()=>{D.run=null;save();go('hoy')}}
-function begin(s,k){D.run={s,k,ph:k?1:0,st:0,go:false,end:0,a:'',m:'',q:''};save()}
-
-function camino(){main.append(html(`<h1>Camino</h1><p>Cada pieza tiene dos capas. La <b>máscara</b> es el orden que muestras. <b class="red">Lo de debajo</b> es lo que ocultas. Doce sesiones para que la segunda atraviese a la primera.</p><div class="paths">${BLOCKS.map((b,j)=>`<section class="blk"><h2>${b.n}</h2><p class="mut">${b.t}</p><ol>${S.map((s,i)=>s.b!==j?'':`<li class="${done(i)?'dn':''}"><button type="button" data-go="ficha-${i+1}"><span class="n">${i+1}</span><span><b>${s.t}</b><small>${s.obj}</small></span>${done(i)?'<span class="mk red">hecha</span>':i===nextS()?'<span class="mk">toca</span>':''}</button></li>`).join('')}</ol></section>`).join('')}</div>`))}
-function ficha(n){const i=Math.max(0,Math.min(11,(n|0)-1)),s=S[i];main.append(html(`<div class="col"><button type="button" class="q" data-go="camino" style="justify-self:start">Volver al camino</button><h1>${s.t}</h1><p>${s.obj}</p><div class="row"><button type="button" class="r" id="go">${done(i)?'Repetir sesión':'Empezar sesión '+(i+1)}</button><button type="button" data-play="f${i}" id="ear">Oír el resultado</button></div></div>`));
-  const w=document.createElement('div');w.className='split';const a=html(`<ol class="log">${s.steps.map(x=>`<li><b>${x.x}</b><span class="mut sm">${x.d}</span></li>`).join('')}</ol>`);w.append(a,theory(i));main.append(w);
-  $('#go').onclick=()=>{if(!D.run||D.run.s!==i)begin(i,false);go('sesion')};$('#ear').onclick=()=>play('f'+i,{p:s.pat,pad:s.pad,syn:s.syn,auto:1})}
+const lista=(ix)=>`<section class="blk"><ol>${ix.map(i=>`<li class="${done(i)?'dn':''}"><button type="button" data-go="ficha-${i+1}"><span class="n">${S[i].b>3?'':i%3+1}</span><span><b>${S[i].t}</b><small>${S[i].obj}</small></span>${done(i)?'<span class="mk red">hecha</span>':''}</button></li>`).join('')}</ol></section>`;
+function hoy(){const r=D.run,fresh=!D.log.length&&!r;
+  main.append(html(`<div class="col"><h1>Elige camino</h1>${fresh?'<p>Máscara te dice qué tocar en Cripta, paso a paso, y por qué suena así.</p>':''}</div>${r?`<section class="now"><p><b>${S[r.s].t}</b><br><span class="mut">Se quedó a medias en ${MO[r.ph].n.toLowerCase()}.</span></p><div class="row"><button type="button" class="r" id="go">Continuar</button><button type="button" id="drop">Dejarla</button></div></section>`:''}
+   <div class="ways">${EMO.map((e,b)=>`<button type="button" data-go="emo-${b+1}"><span class="big">${e.n}</span><span class="k">${e.k}</span><span class="pr" role="img" aria-label="${cnt(b)} de 3 sesiones hechas">${of(b).map(i=>`<i class="${done(i)?'d':''}"></i>`).join('')}</span></button>`).join('')}<button type="button" class="via" data-go="ficha-13"><span class="big">El viaje</span><span class="k">Las cuatro emociones en una sola pieza.</span><span class="pr" role="img" aria-label="${cnt(4)} de 1 hecha"><i class="${cnt(4)?'d':''}"></i></span></button></div>
+   <details${fresh?' open':''}><summary>Qué necesitas a mano</summary><ul class="log"><li><b>En el portátil</b><span>Cripta 64 abierta y el APC mini enchufado por USB.</span></li><li><b>Aquí</b><span>Esta pantalla al lado, para seguir los pasos.</span></li><li><b>El FM-1</b><span>No hace falta para empezar. Siempre hay un sonido de Cripta que lo sustituye.</span></li></ul></details>`));
+  if(r){$('#go').onclick=()=>go('sesion');$('#drop').onclick=()=>{D.run=null;save();go('hoy')}}}
+function begin(s,k){D.run={s,k,ph:0,st:0,go:false,end:0,m:'',q:'',f:''};save()}
+function emo(n){const b=Math.max(0,Math.min(3,(n|0)-1)),e=EMO[b],i=nextIn(b),all=cnt(b)===3,key='emo'+b;
+  main.append(html(`<button type="button" class="q" data-go="hoy" style="justify-self:start">Elegir otro camino</button><div class="split"><div class="col"><h1>${e.n}</h1><p>${e.k}</p><div class="row"><button type="button" class="r" id="go">${all?'Repetir':'Empezar'}: ${S[i].t}</button><button type="button" data-play="${key}" id="ear">Oír</button></div><button type="button" class="q" id="soft" style="justify-self:start">Hoy solo tengo 25 minutos</button><div id="rg"></div></div>
+   <div class="col"><h3>Cómo se construye</h3><dl class="qs">${e.q.map(([a,c,o])=>`<div><dt>${a}</dt><dd>${c}<small>${o}</small></dd></div>`).join('')}</dl><h3>Las tres sesiones</h3>${lista(of(b))}<section class="mine"><h3>Corregir mi ${e.n}</h3><p class="mut sm">Si tu oído dice otra cosa, cámbialo. Las sesiones se adaptan.</p><div class="row step"><button type="button" id="mn" aria-label="Más lento">−</button><span id="bp" aria-live="polite"></span><button type="button" id="mx" aria-label="Más rápido">+</button></div><div class="vs" role="group" aria-label="Textura">${TEX.map((t,j)=>`<button type="button" data-x="${j}">${t}</button>`).join('')}</div><button type="button" class="q" id="rs" style="justify-self:start">Volver a mi mapa original</button></section></div></div>`));
+  $('#rg').append(ring({vs:[{p:e.demo.p}]},key));
+  const z=D.em[b],sh=()=>{$('#bp').textContent=z.bpm+' BPM';document.querySelectorAll('[data-x]').forEach(q=>q.setAttribute('aria-pressed',+q.dataset.x===z.x))},ch=()=>{save();sh();audio();if(cur&&cur.key===key){cur.bpm=z.bpm;cur.x=z.x;setTone(cur)}else play(key,demo(b))};sh();
+  $('#mn').onclick=()=>{z.bpm=Math.max(60,z.bpm-1);ch()};$('#mx').onclick=()=>{z.bpm=Math.min(200,z.bpm+1);ch()};document.querySelectorAll('[data-x]').forEach(q=>q.onclick=()=>{z.x=+q.dataset.x;ch()});$('#rs').onclick=()=>{z.bpm=e.bpm;z.x=e.x;ch()};
+  $('#ear').onclick=()=>play(key,demo(b));$('#go').onclick=()=>{if(!D.run||D.run.s!==i)begin(i,false);go('sesion')};$('#soft').onclick=()=>{begin(i,true);go('sesion')}}
+function camino(){main.append(html(`<h1>Caminos</h1><p>Cada emoción tiene tres sesiones: el suelo, las notas y la distancia. Puedes empezar por la que quieras. El viaje las junta todas.</p><div class="paths">${EMO.map((e,b)=>`<div class="col"><h2>${e.n}</h2>${lista(of(b))}</div>`).join('')}<div class="col"><h2>El viaje</h2>${lista(of(4))}</div></div>`))}
+function ficha(n){const i=Math.max(0,Math.min(N-1,(n|0)-1)),s=S[i],back=s.b<4?`emo-${s.b+1}`:'hoy';main.append(html(`<div class="col"><button type="button" class="q" data-go="${back}" style="justify-self:start">${s.b<4?'Volver a '+EMO[s.b].n:'Volver al inicio'}</button><h1>${s.t}</h1><p>${s.obj}</p>${s.b>3&&[0,1,2,3].some(b=>!cnt(b))?'<p class="mut">Te será más fácil si antes haces al menos una sesión de cada emoción.</p>':''}<div class="row"><button type="button" class="r" id="go">${done(i)?'Repetir sesión':'Empezar sesión'}</button><button type="button" data-play="f${i}" id="ear">Oír el resultado</button></div></div>`));
+  const w=document.createElement('div');w.className='split';w.append(html(`<ol class="log">${s.steps.map(x=>`<li><b>${fill(x.x,s.b)}</b><span class="mut sm">${fill(x.d,s.b)}</span></li>`).join('')}</ol>`),theory(i));main.append(w);
+  $('#go').onclick=()=>{if(!D.run||D.run.s!==i)begin(i,false);go('sesion')};$('#ear').onclick=()=>play('f'+i,snd(s))}
 
 const mmss=s=>{s=Math.max(0,Math.ceil(s));return(s/60|0)+':'+String(s%60).padStart(2,'0')};
 let wl=null;async function awake(){try{wl=await navigator.wakeLock.request('screen')}catch(e){}}
 function sesion(){const r=D.run;if(!r){go('hoy');return}const s=S[r.s],m=MO[r.ph];awake();
   if(!r.end){r.end=Date.now()+m.m*6e4;save()}
-  main.append(html(`<div class="row" style="justify-content:space-between"><h3>Sesión ${r.s+1}: ${s.t}</h3><button type="button" class="q" data-go="hoy">Salir</button></div>${r.k?'':`<div class="bar">${MO.map((x,j)=>`<span class="${j===r.ph?'on':j<r.ph?'ok':''}">${x.n}</span>`).join('')}</div>`}<div class="row" style="justify-content:space-between;align-items:end"><h2>${m.n}</h2><span class="clock" role="timer" aria-label="Tiempo"></span></div>`));
+  main.append(html(`<div class="row" style="justify-content:space-between"><h3>${s.b<4?EMO[s.b].n+': ':''}${s.t}</h3><button type="button" class="q" data-go="hoy">Salir</button></div>${r.k?'':`<div class="bar">${MO.map((x,j)=>`<span class="${j===r.ph?'on':j<r.ph?'ok':''}">${x.n}</span>`).join('')}</div>`}<div class="row" style="justify-content:space-between;align-items:end"><h2>${m.n}</h2><span class="clock" role="timer" aria-label="Tiempo"></span></div>`));
   const ck=$('.clock'),up=()=>{const l=(D.run?.end-Date.now())/1000;ck.textContent=l>0?mmss(l):'0:00';ck.classList.toggle('red',l<=0)};up();tick=setInterval(up,500);
-  const body=document.createElement('div');body.className='col';main.append(body);[abrir,soltar,elegir,cerrar][r.ph](r,s,body)}
+  const body=document.createElement('div');body.className='col';main.append(body);[soltar,elegir,cerrar][r.ph](r,s,body)}
 function nextPh(){const r=D.run;stop();r.ph++;r.end=0;r.st=0;r.go=false;save();go('sesion')}
 const bind=(id,k)=>{const e=$(id);e.value=D.run[k];e.oninput=()=>{D.run[k]=e.value;save()}};
 
-function abrir(r,s,b){b.append(html(`<label class="col" for="ta"><span style="font-size:24px;line-height:1.2">¿Qué estás tapando hoy?</span><span class="mut">Una frase. No la va a leer nadie más. Será el motivo de lo que toques.</span></label><textarea id="ta" rows="3" placeholder="Hoy tapo…"></textarea><div class="row"><button type="button" class="r" id="nx">Pasar a Soltar</button></div>`));bind('#ta','a');$('#nx').onclick=nextPh;b.append(theory(r.s))}
 function soltar(r,s,b){
   if(!r.go){const j=Math.min(r.st,s.steps.length-1),x=s.steps[j],key='st'+r.s+'_'+j,w=document.createElement('div');w.className='split';
-    const l=document.createElement('div');l.className='col';l.append(html(`<div class="row"><div class="dots">${s.steps.map((_,q)=>`<i class="${q<=j?'on':''}"></i>`).join('')}</div><span class="mut sm">Montar, paso ${j+1} de ${s.steps.length}</span></div><p style="font-size:25px;line-height:1.2;font-weight:600">${x.x}</p><p class="mut">${x.d}</p><div class="row acts">${j?'<button type="button" id="bk">Atrás</button>':''}${x.on?`<button type="button" data-play="${key}" id="ear">Oír</button>`:''}<button type="button" class="r" id="nx">${j<s.steps.length-1?'Hecho':'Ya suena'}</button></div><button type="button" class="q" id="sos" style="justify-self:start">Me he atascado: copiar esta base para Cripta</button>`));
-    const rr=document.createElement('div');rr.append(view(x.v,key));w.append(l,rr);b.append(w);
+    const l=document.createElement('div');l.className='col';l.append(html(`<div class="row"><div class="dots">${s.steps.map((_,q)=>`<i class="${q<=j?'on':''}"></i>`).join('')}</div><span class="mut sm">Montar, paso ${j+1} de ${s.steps.length}</span></div><p style="font-size:25px;line-height:1.2;font-weight:600">${fill(x.x,s.b)}</p><p class="mut">${fill(x.d,s.b)}</p><div class="row acts">${j?'<button type="button" id="bk">Atrás</button>':''}${x.on?`<button type="button" data-play="${key}" id="ear">Oír</button>`:''}<button type="button" class="r" id="nx">${j<s.steps.length-1?'Hecho':'Ya suena'}</button></div><button type="button" class="q" id="sos" style="justify-self:start">Me he atascado: copiar esta base para Cripta</button>`));
+    const rr=document.createElement('div');rr.append(view(x.v.rows?{...x.v,rows:x.v.rows.map(q=>fill(q,s.b))}:x.v,key));w.append(l,rr);b.append(w);if(!j)b.append(theory(r.s));
     $('#nx').onclick=()=>{if(j<s.steps.length-1)r.st=j+1;else{r.go=true;r.st=0}save();go('sesion')};if($('#bk'))$('#bk').onclick=()=>{r.st=j-1;save();go('sesion')};
-    if($('#ear'))$('#ear').onclick=()=>play(key,{p:s.pat,on:x.on,pad:s.pad,syn:s.syn,drive:x.drive,crush:x.crush,rate:1});$('#sos').onclick=()=>copy(code(r.s),'Copiado. En Cripta: Proyecto, Este patrón, Cargar código')}
+    if($('#ear'))$('#ear').onclick=()=>play(key,{...snd(s),piece:0,on:x.on});$('#sos').onclick=()=>copy(code(r.s),'Copiado. En Cripta: Proyecto, Este patrón, Cargar código')}
   else{const w=document.createElement('div');w.className='split';const l=document.createElement('div');l.className='col';l.append(html(`<p style="font-size:25px;line-height:1.2;font-weight:600">Pulsa Grabar audio en Cripta y toca.</p><p>${s.soltar}</p><p class="mut">Prohibido borrar, parar y corregir. Solo tres mandos:</p><div class="cards">${s.play.map((p,q)=>`<button type="button" data-q="${q}" aria-pressed="${q===0}">${p.n}<small>${p.x}</small></button>`).join('')}</div><div class="row acts"><button type="button" class="r" id="nx">${r.k?'Terminar y guardar':'Tengo la toma'}</button><button type="button" id="bk">Pasos</button></div>`));
     const rr=document.createElement('div');const show=q=>{rr.replaceChildren(view(s.play[q].v))};show(0);w.append(l,rr);b.append(w);
     $('.cards',b).onclick=e=>{const x=e.target.closest('button');if(!x)return;$('.cards',b).querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y===x));show(+x.dataset.q)};
-    $('#bk').onclick=()=>{r.go=false;save();go('sesion')};$('#nx').onclick=()=>{if(r.k){D.log.push({s:r.s,a:'',m:'',q:'',d:new Date().toLocaleDateString('es-ES'),k:true});D.run=null;save();toast('Guardado. Eso también cuenta');go('hoy')}else nextPh()}}}
-function elegir(r,s,b){b.append(html(`<p style="font-size:25px;line-height:1.2;font-weight:600">Escucha la toma con los ojos cerrados. ¿En qué minuto se cae la máscara?</p><p class="mut">Si no lo sabes, es el momento en que has dejado de analizar.</p><label class="fb" style="justify-self:start">Cargar mi toma<input type="file" id="fl" accept="audio/*,.wav,.mp3,.m4a,.webm"></label><div id="tk" class="col" hidden><canvas id="wv" width="1000" height="160" aria-label="Onda de tu toma. Toca para saltar"></canvas><div class="row"><button type="button" class="p" id="pl">Escuchar</button><button type="button" class="r" id="mk">Aquí cae</button><span id="tm" style="font-variant-numeric:tabular-nums"></span></div></div><label class="col" for="mi">El minuto<input type="text" id="mi" inputmode="text" placeholder="Por ejemplo 3:12"></label><div class="row"><button type="button" class="r" id="nx">Pasar a Cerrar</button></div>`));bind('#mi','m');$('#nx').onclick=nextPh;
+    $('#bk').onclick=()=>{r.go=false;save();go('sesion')};$('#nx').onclick=()=>{if(r.k){D.log.push({s:r.s,t:s.t,old:false,a:'',m:'',q:'',f:'',d:new Date().toLocaleDateString('es-ES'),k:true});D.run=null;save();toast('Guardado. Eso también cuenta');go('hoy')}else nextPh()}}}
+function elegir(r,s,b){b.append(html(`<p style="font-size:25px;line-height:1.2;font-weight:600">Escucha la toma con los ojos cerrados. ¿En qué momento has sentido algo?</p><p class="mut">Con uno basta. Si no aparece, repite la toma otro día: también cuenta.</p><label class="fb" style="justify-self:start">Cargar mi toma<input type="file" id="fl" accept="audio/*,.wav,.mp3,.m4a,.webm"></label><div id="tk" class="col" hidden><canvas id="wv" width="1000" height="160" aria-label="Onda de tu toma. Toca para saltar"></canvas><div class="row"><button type="button" class="p" id="pl">Escuchar</button><button type="button" class="r" id="mk">Aquí</button><span id="tm" style="font-variant-numeric:tabular-nums"></span></div></div><label class="col" for="mi">El minuto<input type="text" id="mi" inputmode="text" placeholder="Por ejemplo 3:12"></label><div class="row"><button type="button" class="r" id="nx">Pasar a Guardar</button></div>`));bind('#mi','m');$('#nx').onclick=nextPh;
   let T=null;$('#fl').onchange=async e=>{const f=e.target.files[0];if(!f)return;toast('Abriendo tu toma…');try{T=await track(f)}catch(x){toast('Ese archivo no se puede leer. Prueba con el WAV de Cripta');return}$('#tk').hidden=false;
     const cv=$('#wv'),x=cv.getContext('2d');onFrame(cv,()=>{x.fillStyle='#000';x.fillRect(0,0,1000,160);const at=T.el.currentTime/T.dur*1000;for(let i=0;i<250;i++){x.fillStyle=i*4<at?'#ff2336':'#fff';const h=Math.max(2,T.pk[i]*150);x.fillRect(i*4,80-h/2,3,h)}$('#tm').textContent=mmss(T.el.currentTime)+' de '+mmss(T.dur);$('#pl').textContent=T.el.paused?'Escuchar':'Pausa'});
     cv.onpointerdown=e=>{const b=cv.getBoundingClientRect();T.el.currentTime=(e.clientX-b.left)/b.width*T.dur}};
   $('#pl').onclick=()=>{T.el.paused?T.el.play():T.el.pause()};$('#mk').onclick=()=>{$('#mi').value=D.run.m=mmss(Math.floor(T.el.currentTime));save();toast('Anotado: '+D.run.m)}}
 let TK=null;async function track(f){audio();if(TK){TK.el.pause();URL.revokeObjectURL(TK.el.src)}const buf=await C.decodeAudioData(await f.arrayBuffer()),d=buf.getChannelData(0),n=d.length/250|0,pk=[];let mx=.01;for(let i=0;i<250;i++){let m=0;for(let j=0;j<n;j+=16){const v=Math.abs(d[i*n+j]);if(v>m)m=v}pk.push(m);mx=Math.max(mx,m)}
   const el=new Audio(URL.createObjectURL(f)),src=C.createMediaElementSource(el);src.connect(C.destination);TK={el,dur:buf.duration,pk:pk.map(v=>v/mx),name:f.name};return TK}
-function cerrar(r,s,b){b.append(html(`<label class="col" for="qq"><span style="font-size:25px;line-height:1.2;font-weight:600">¿Qué provocó que cayera?</span><span class="mut">Un gesto concreto: «abrí el filtro del todo», «se fue el bombo».</span></label><input type="text" id="qq"><ul class="log"><li><b>Guarda el proyecto</b><span class="mut sm">En Cripta: Proyecto, Guardar.</span></li><li><b>Guarda el audio</b><span class="mut sm">Con el nombre de la sesión: mascara-${String(r.s+1).padStart(2,'0')}.</span></li></ul><div class="row"><button type="button" class="r" id="nx">Cerrar la sesión ${r.s+1}</button></div>`));bind('#qq','q');
-  $('#nx').onclick=()=>{D.log.push({s:r.s,a:r.a,m:r.m,q:r.q,d:new Date().toLocaleDateString('es-ES'),k:false});D.run=null;if(TK)TK.el.pause();save();go('hoy');toast('Sesión cerrada y guardada')}}
+function cerrar(r,s,b){b.append(html(`<label class="col" for="qq"><span style="font-size:25px;line-height:1.2;font-weight:600">¿Qué estaba pasando justo ahí?</span><span class="mut">Un gesto concreto: «abrí el filtro del todo», «se fue el bombo».</span></label><input type="text" id="qq"><div class="col"><span id="fq">Al final, ¿a qué sonaba?</span><div class="vs" role="group" aria-labelledby="fq">${EMO.map(e=>`<button type="button" data-f="${e.n}" aria-pressed="${r.f===e.n}">${e.n}</button>`).join('')}</div></div><ul class="log"><li><b>Guarda el proyecto</b><span class="mut sm">En Cripta: Proyecto, Guardar.</span></li><li><b>Guarda el audio</b><span class="mut sm">Con el nombre de la sesión: ${s.t.toLowerCase()}.</span></li></ul><div class="row"><button type="button" class="r" id="nx">Terminar</button></div>`));bind('#qq','q');document.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>{r.f=r.f===x.dataset.f?'':x.dataset.f;save();document.querySelectorAll('[data-f]').forEach(y=>y.setAttribute('aria-pressed',y.dataset.f===r.f))});
+  $('#nx').onclick=()=>{D.log.push({s:r.s,t:s.t,old:false,a:'',m:r.m,q:r.q,f:r.f,d:new Date().toLocaleDateString('es-ES'),k:false});D.run=null;if(TK)TK.el.pause();save();go('hoy');toast('Sesión cerrada y guardada')}}
 
 function maquinas(tab='apc'){let md='beat',sh=false;main.append(html(`<h1>Máquinas</h1><div class="vs" id="tb">${[['apc','APC y Cripta'],['fm','FM-1'],['cables','Conexión'],['falla','Algo falla']].map(([a,b])=>`<button type="button" data-go="maquinas-${a}" aria-pressed="${a===tab}">${b}</button>`).join('')}</div>`));
   if(tab==='apc'||tab==='fm'){const w=document.createElement('div');w.className='split';const l=document.createElement('div'),i=document.createElement('div');i.className='info';i.setAttribute('aria-live','polite');w.append(l,i);main.append(w);
@@ -423,12 +437,12 @@ function maquinas(tab='apc'){let md='beat',sh=false;main.append(html(`<h1>Máqui
     const dr=()=>{l.replaceChildren(apc({mode:md,shift:sh,sel:0,tap:pick,tapShift:()=>{sh=!sh;dr();say(sh?'SHIFT activado':'SHIFT suelto',sh?'Los botones y los faders cambian de función. Tócalos.':'Todo vuelve a su función normal.')},tapSide:(r,b)=>{const m=Object.keys(MODES)[r-3];if(m&&!sh){md=m;dr();say('Modo '+SIDE[r-1],MODES[m]+'. Toca los pads para ver qué hace cada uno.')}else pick(['',(sh?SIDES:SIDE)[r-1]||'Sin función',sh?['Inventa un ritmo nuevo en este patrón.','Sube todo medio tono.','Baja todo medio tono.','Cambia de escala.','Cambia el sonido de la pista elegida.','No lo uses en el APC mk2: cambia el modo del propio aparato.','No lo uses en el APC mk2: cambia el modo del propio aparato.','Vacía el patrón. Se puede deshacer.'][r-1]:['Arranca y para la música.','Graba en el patrón lo que toques.'][r-1]||''],b)}}))};dr();say('Toca cualquier botón','Los de la derecha cambian de modo: son seis instrumentos en uno. Empieza por BEAT.')}
   else if(tab==='cables')main.append(html(`<div class="split"><div class="col"><h2>Todo va al portátil</h2><ul class="wire"><li><b>APC mini</b><span>USB, notas</span><b>Portátil</b></li><li><b>Cripta 64</b><span>USB, notas y tempo</span><b>FM-1</b></li><li class="a"><b>FM-1</b><span>3,5 mm, sonido</span><b>Focusrite</b></li><li class="a"><b>Focusrite</b><span>USB, sonido</span><b>Ableton</b></li><li class="a"><b>Focusrite</b><span>sonido</span><b>Altavoces</b></li></ul><p class="sm mut">Línea blanca: órdenes. Línea roja: sonido.</p></div><div class="col"><h2>Canales</h2><ul class="wire"><li><b>Melodía</b><span>canal 1</span><b>FM-1, voz 1</b></li><li><b>Bajo</b><span>canal 2</span><b>FM-1, voz 2</b></li><li><b>Batería</b><span>canal 10</span><b>Cripta</b></li></ul><p>El FM-1 trae de fábrica sus efectos en el canal 2, el mismo del bajo. Cámbialo en GLO, Effect Ch.</p></div></div>`));
   else main.append(html(`<div>${FIX.map(([a,b])=>`<details><summary>${a}</summary><p>${b}</p></details>`).join('')}</div>`))}
-function teoria(n){if(n){const i=Math.max(0,Math.min(11,(n|0)-1));main.append(html('<button type="button" class="q" data-go="teoria" style="justify-self:start">Ver toda la teoría</button>'));main.append(theory(i));return}
-  main.append(html(`<h1>Teoría</h1><p>Doce ideas, una por sesión. Se entienden escuchando: pulsa las opciones y compara. En las ruedas, el blanco es la máscara y el <span class="red">rojo, lo de debajo</span>.</p><section class="blk"><ol>${S.map((s,i)=>`<li><button type="button" data-go="teoria-${i+1}"><span class="n">${i+1}</span><span><b>${s.th.t}</b><small>${s.th.vs.map(v=>v.n).join(', ')}</small></span></button></li>`).join('')}</ol></section>`))}
-function cuaderno(){const L=D.log.filter(e=>!e.k);main.append(html(`<h1>Cuaderno</h1><p>${L.length?'Lee solo lo que hizo caer la máscara, de arriba abajo. Eso es tu identidad escrita.':'Aquí se guarda qué tapabas, en qué minuto cayó la máscara y qué lo provocó. Se rellena solo al cerrar cada sesión.'}</p><ul class="log">${L.map(e=>`<li><span class="big">${esc(e.q||'Sin apuntar')}</span><span>Tapaba: ${esc(e.a||'sin apuntar')}</span><span class="sm mut">Sesión ${e.s+1}, ${esc(S[e.s]?.t||'')}. ${e.m?'Cae en '+esc(e.m)+'. ':''}${esc(e.d)}</span></li>`).join('')}</ul><div class="row"><button type="button" id="cp">Copiar mi cuaderno</button><button type="button" id="im">Traer una copia</button></div><div id="ib" class="col" hidden><label for="it">Pega aquí la copia. Sustituye a lo que hay en este aparato.</label><textarea id="it" rows="4"></textarea><div class="row"><button type="button" class="p" id="ok">Sustituir</button></div></div><p class="sm mut">Se guarda en este navegador. Para pasarlo del portátil al móvil, copia en uno y pega en el otro.</p>`));
-  $('#cp').onclick=()=>copy(JSON.stringify({log:D.log}),'Cuaderno copiado');$('#im').onclick=()=>{$('#ib').hidden=false;$('#it').focus()};$('#ok').onclick=()=>{let o=null;try{o=read(JSON.parse($('#it').value))}catch(e){}if(!o){toast('Esa copia no es válida. Pégala entera');return}D={...o,run:D.run};save();go('cuaderno');toast('Cuaderno recuperado')}}
+function teoria(n){if(n){const i=Math.max(0,Math.min(N-1,(n|0)-1));main.append(html('<button type="button" class="q" data-go="teoria" style="justify-self:start">Ver toda la teoría</button>'));main.append(theory(i));return}
+  main.append(html(`<h1>Teoría</h1><p>Una idea por sesión, y se entienden escuchando. Cada una dice de dónde sale: de un estudio, del género o de ti. Los estudios casi no han trabajado con esta música, así que si tu oído dice otra cosa, gana tu oído.</p><section class="blk"><ol>${S.map((s,i)=>`<li><button type="button" data-go="teoria-${i+1}"><span class="n">${i+1}</span><span><b>${s.th.t}</b><small>${s.b<4?EMO[s.b].n:'El viaje'}. ${s.th.vs.map(v=>v.n).join(', ')}</small></span></button></li>`).join('')}</ol></section>`))}
+function cuaderno(){const L=D.log.filter(e=>!e.k);main.append(html(`<h1>Cuaderno</h1><p>${L.length?'Lee de arriba abajo lo que pasaba en tus mejores momentos. Lo que se repite es tuyo.':'Aquí se guarda el momento en que sentiste algo y qué estaba pasando. Se rellena al terminar cada sesión.'}</p><ul class="log">${L.map(e=>`<li><span class="big">${esc(e.q||'Sin apuntar')}</span>${e.a?`<span>${esc(e.a)}</span>`:''}<span class="sm mut">${esc(e.t)}. ${e.m?'Minuto '+esc(e.m)+'. ':''}${e.f?'Sonaba a '+esc(e.f.toLowerCase())+'. ':''}${esc(e.d)}</span></li>`).join('')}</ul><div class="row"><button type="button" id="cp">Copiar mi cuaderno</button><button type="button" id="im">Traer una copia</button></div><div id="ib" class="col" hidden><label for="it">Pega aquí la copia. Sustituye a lo que hay en este aparato.</label><textarea id="it" rows="4"></textarea><div class="row"><button type="button" class="p" id="ok">Sustituir</button></div></div><p class="sm mut">Se guarda en este navegador. Para pasarlo del portátil al móvil, copia en uno y pega en el otro.</p>`));
+  $('#cp').onclick=()=>copy(JSON.stringify({v:2,log:D.log,em:D.em}),'Cuaderno copiado');$('#im').onclick=()=>{$('#ib').hidden=false;$('#it').focus()};$('#ok').onclick=()=>{let o=null;try{o=read(JSON.parse($('#it').value))}catch(e){}if(!o){toast('Esa copia no es válida. Pégala entera');return}D={...o,run:D.run};save();go('cuaderno');toast('Cuaderno recuperado')}}
 go(location.hash.slice(1)||'hoy');requestAnimationFrame(loop);
-window.__m={code,S,D:()=>D,play,stop};
+window.__m={code,S,EMO,D:()=>D,play,stop,snd,demo};
 
 }
 </script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>
