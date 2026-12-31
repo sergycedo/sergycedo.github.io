@@ -41,15 +41,16 @@ video{display:block;width:100%;background:#000}
 .strip a{flex:1;position:relative;overflow:hidden;transition:flex .6s cubic-bezier(.2,.8,.2,1)}
 .strip a:first-child{flex:2}
 .strip video{position:absolute;inset:0;height:100%;object-fit:cover}
-.strip a[href="#recede"] video{object-position:27.5% 50%}.strip a[href="#mutek"] video{object-position:72% 50%}
+.strip a[href="#hueso"] video{object-position:90% 50%}.strip a[href="#recede"] video{object-position:27.5% 50%}.strip a[href="#mutek"] video{object-position:72% 50%}
 .strip a:focus-visible{outline-offset:-6px;outline-color:#fff}
 @media(hover:hover){.strip a:hover{flex:2.4}}
 @media(max-width:700px){.strip{flex-wrap:wrap;align-content:flex-start;flex:none}.top{min-height:0}.strip a,.strip a:first-child{flex:1 1 30%;height:24svh}.strip a:first-child{flex-basis:100%}.bar .sec{display:none}}
 </style>
 <header class="top">
-  <div class="bar"><b>Sergio Acedo, Granada</b><a class="sec" href="#cripta" data-es="Proyectos">Work</a><a class="sec" href="#loops" data-es="Carteles y loops">Posters and loops</a><a href="#contact" data-es="Contacto">Contact</a><button id="lang" type="button" aria-label="Ver en español">ES</button></div>
+  <div class="bar"><b>Sergio Acedo, Granada</b><a class="sec" href="#hueso" data-es="Proyectos">Work</a><a class="sec" href="#loops" data-es="Carteles y loops">Posters and loops</a><a href="#contact" data-es="Contacto">Contact</a><button id="lang" type="button" aria-label="Ver en español">ES</button></div>
   <h1 data-es="Motion design para títulos, producto y música">Motion design for titles, products and music</h1>
   <nav class="strip" aria-label="Projects">
+    <a href="#hueso" aria-label="HUESO"><video muted loop playsinline preload="metadata" poster="media/h_hueso.jpg" src="media/h_hueso.mp4" data-auto></video></a>
     <a href="#cripta" aria-label="Cripta 64"><video muted loop playsinline preload="metadata" poster="media/h_cripta.jpg" src="media/h_cripta.mp4" data-auto></video></a>
     <a href="#recede" aria-label="Recede"><video muted loop playsinline preload="metadata" poster="media/h_recede.jpg" src="media/h_recede.mp4" data-auto></video></a>
     <a href="#mutek" aria-label="MUTEK"><video muted loop playsinline preload="metadata" poster="media/h_mutek.jpg" src="media/h_mutek.mp4" data-auto></video></a>
@@ -80,7 +81,7 @@ video{display:block;width:100%;background:#000}
 .tall .txt{display:grid;gap:30px;max-width:620px}
 .flip .in{grid-template-columns:minmax(0,1fr) auto}.flip video{order:2}.flip .txt{justify-self:end}
 @media(max-width:900px){.wide .row,.tall .in,.flip .in{grid-template-columns:minmax(0,1fr)}.flip video{order:0}.flip .txt{justify-self:start}.tall video{height:auto;width:min(100%,440px)}}
-#cripta{background:#000;color:#f1ede2}#recede{background:#dbe6dc;color:#10281e}#mutek{background:#6a1fe0;color:#fff}#komma{background:#000;color:#fff}#particles{background:#fff;color:#0b0b0c}
+#hueso{background:#fff;color:#0b0b0c}#hueso .two{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(0,1fr);gap:28px clamp(24px,4vw,64px);align-items:end;margin-top:clamp(48px,6vw,88px)}#hueso .two h3{font-size:clamp(22px,2.2vw,30px);line-height:1.15;letter-spacing:-.02em;margin-bottom:12px}#hueso .two p{max-width:42ch}@media(max-width:900px){#hueso .two{grid-template-columns:minmax(0,1fr)}}#cripta{background:#000;color:#f1ede2}#recede{background:#dbe6dc;color:#10281e}#mutek{background:#6a1fe0;color:#fff}#komma{background:#000;color:#fff}#particles{background:#fff;color:#0b0b0c}
 .duo .in{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:clamp(12px,1.6vw,24px);align-items:center}
 .duo .in>video{width:auto;height:min(80svh,740px);aspect-ratio:9/16;max-width:100%}
 .duo .txt{display:grid;gap:30px;max-width:520px;margin-left:clamp(12px,3vw,48px)}
@@ -94,6 +95,23 @@ video{display:block;width:100%;background:#000}
 @media(hover:hover){.set button:hover video{transform:scale(1.03)}}
 @media(max-width:700px){.set{grid-template-columns:repeat(2,minmax(0,1fr))}}#tr808{background:#e6e3de}#run{background:#ff5320;color:#0b0b0c}#laniakea{background:#000;color:#f5f5f7}#enebe{background:#1c27a8;color:#fff}#atom{background:#c20d1c;color:#fff}
 </style>
+<section class="case wide" id="hueso"><div class="in">
+  <h2>HUESO</h2>
+  <video controls playsinline preload="none" poster="media/hueso.jpg" src="media/hueso.mp4" aria-label="HUESO, Down to the bone"></video>
+  <div class="row">
+    <p class="lead" data-es="Dos vídeos de lanzamiento para mi app web, que enseña el beat de una canción sonido a sonido.">Two launch films for my web app, which shows the beat of a song sound by sound.</p>
+    <ul class="pts">
+      <li><h3 data-es="El beat es el esqueleto">The beat is the skeleton</h3><p data-es="Cada golpe saca un hueso de la masa y la canción se pone en pie. Tres golpes más se llevan la carne y el músculo.">Each hit pulls a bone out of the mass and the song stands up. Three more hits strip the flesh and the muscle.</p></li>
+      <li><h3 data-es="Un hueso visto de frente es una casilla">A bone seen from the front is a cell</h3><p data-es="La cámara gira, los extremos se cuadran y el esqueleto se convierte en la interfaz real, sin cortes.">The camera turns, the ends square off and the skeleton becomes the real interface, with no cut.</p></li>
+    </ul>
+    <dl class="facts"><dt data-es="Proyecto">Project</dt><dd data-es="Aplicación y vídeos propios, 2026">My own app and films, 2026</dd><dt data-es="Técnica">Made with</dt><dd data-es="Aplicación, animación y sonido en código. Los planos del club están generados con IA (Higgsfield).">App, animation and sound in code. The club film uses AI-generated shots (Higgsfield).</dd><dt data-es="Duración">Length</dt><dd data-es="0:33 y 0:37">0:33 and 0:37</dd><dt data-es="Pruébala">Try it</dt><dd><a href="hueso/">sergycedo.github.io/hueso</a></dd></dl>
+  </div>
+  <div class="two">
+    <video controls playsinline preload="none" poster="media/hueso_club.jpg" src="media/hueso_club.mp4" aria-label="HUESO, The night ends"></video>
+    <div><h3 data-es="La noche se acaba. El beat no.">The night ends. The beat doesn't.</h3><p data-es="El segundo vídeo cuenta de dónde sale la idea: oyes un beat en un club, lo grabas con el móvil y en casa se convierte en el principio de otra cosa.">The second film shows where the need comes from: you hear a beat in a club, record it on your phone, and at home it becomes the start of something else.</p></div>
+  </div>
+</div></section>
+
 <section class="case wide" id="cripta"><div class="in">
   <h2>Cripta 64</h2>
   <video controls playsinline preload="none" poster="media/cripta.jpg" src="media/cripta.mp4" aria-label="Cripta 64"></video>
