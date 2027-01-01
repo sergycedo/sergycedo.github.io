@@ -56,7 +56,7 @@ body:not(.alto) #dev:has(#der[hidden]) #scr{grid-column:1/-1}
 <script>(()=>{'use strict';
 /* notas del FM-1: fila de abajo F3..G5, 16 teclas; fila de arriba, 11 */
 const FA=53,SOL=55,LA=57,SI=59,DO=60,RE=62,MI=64,FA2=65,SOL2=67,LA2=69,SIB=58;
-const AM=[57,60,64],FM=[53,57,60],CM=[60,64,67],GM=[55,59,62],AM7=[57,60,64,67],FM7=[53,57,60,64],FI=[57,60,65],DM=[57,62,65],EM=[55,59,64];
+const AM=[57,60,64],FM=[53,57,60],CM=[60,64,67],GM=[55,59,62],AM7=[57,60,64,67],FM7=[53,57,60,64],FI=[57,60,65],DM=[57,62,65],EM=[55,59,64],RE_=[62,66,69],MI_=[56,59,64],SI_=[59,63,66],DOm=[60,63,67];
 /* ritmos: x fuerte, o flojo. b = bajo [paso, grado respecto al acorde] */
 const K4='x...x...x...x...',OF='..x...x...x...x.';
 const LOOPS={
@@ -70,11 +70,23 @@ const LOOPS={
  cadera:{n:'Cadera partida',bpm:155,k:'x.....x.........',c:'....x.......x...',h:'..x...x...x...x.',b:[0,6,14]},
  ayer:{n:'Correr en línea recta',bpm:170,k:K4,c:'....x.......x...',h:'..x...x...x...x.',b:[2,6,10,14],wet:1},
  cinta:{n:'El break',bpm:174,k:'x.x.......x.....',c:'....x..o.o..x..o',h:'x.x.x.x.x.x.x.x.',b:[0,10],wet:1},
- tribu:{n:'El K clásico',bpm:162,k:K4,o:OF,h:'oxxxoxxxoxxxoxxx',b:[2,3,6,7,10,11,14,15],fix:1}
+ tribu:{n:'El K clásico',bpm:162,k:K4,o:OF,h:'oxxxoxxxoxxxoxxx',b:[2,3,6,7,10,11,14,15],fix:1},
+ c_zom:{n:'Zombie',bpm:83,k:'x.....x.x.......',c:'....x.......x...',h:'x.x.x.x.x.x.x.x.',b:[0,8]},
+ c_mad:{n:'Mad World',bpm:88,k:'x.......x.......',h:'..o...o...o...o.',b:[0,8],wet:1},
+ c_swe:{n:'Sweet Dreams',bpm:126,k:K4,c:'....x.......x...',h:'x.o.x.o.x.o.x.o.',b:[0,2,4,6,8,10,12,14]},
+ c_cre:{n:'Creep',bpm:92,k:'x.....x.x.......',c:'....x.......x...',h:'x.x.x.x.x.x.x.x.',b:[0,8]},
+ c_luc:{n:'Get Lucky',bpm:116,k:K4,c:'....x.......x...',h:'x.o.x.o.x.o.x.o.',b:[0,6,8,14]},
+ c_bli:{n:'Blinding Lights',bpm:85.5,k:'x.x.x.x.x.x.x.x.',c:'..x...x...x...x.',h:'.o.o.o.o.o.o.o.o',b:[0,2,4,6,8,10,12,14]}
 };
 /* tipos de paso: lee, busca, grupo, acorde, sigue, ritmo, oido, libre */
 const lee=(t,x,o={})=>({y:'lee',t,x,...o}),busca=(l,o={})=>({y:'busca',l,...o}),acorde=(l,o={})=>({y:'acorde',l,...o}),sigue=(t,l,o={})=>({y:'sigue',t,l,...o}),ritmo=(t,lp,ev,o={})=>({y:'ritmo',t,lp,ev,n:16,...o}),oido=(q,o={})=>({y:'oido',q,...o}),libre=(t,x,lp,k,o={})=>({y:'libre',t,x,lp,k,...o});
 const seq=(a,d=.35)=>({seq:a,d}),ch=(...a)=>({ch:a});
+/* canciones: a = acordes por medio compás (8 mitades), g = golpes de cada compás para el segundo ritmo */
+const AC={Am:['La menor',AM,33],F:['Fa',FM,29],C:['Do',CM,36],G:['Sol',GM,31],D:['Re',RE_,38],E:['Mi',MI_,28],Em:['Mi menor',EM,28],B:['Si',SI_,35],Cm:['Do menor',DOm,36]};
+const cancion=(id,n,ref,a,g,t,x,s)=>{const m=a.map(k=>AC[k]),cam=m.map((c,i)=>[i*8,c[1]]).filter((e,i)=>!i||a[i]!==a[i-1]),un=[...new Set(a)].map(k=>({n:AC[k][0],k:AC[k][1]})),corta=a.slice(0,4).join()===a.slice(4).join(),N=corta?32:64,
+  rt=[0,1,2,3].map(b=>[m[b*2][2],m[b*2+1][2]]),dentro=e=>e.filter(x=>x[0]<N),vuelta=dentro(cam),golpes=dentro([0,1,2,3].flatMap(b=>g.map(p=>[b*16+p,m[b*2+(p>7?1:0)][1]])));
+  return{id,n,ref,s:[lee(t,x,{k:[...new Set(un.flatMap(u=>u.k))],a:ch(...vuelta.map(e=>e[1]))}),acorde(un,{r:un.length*2}),
+   ritmo('Un golpe en cada cambio',id,vuelta,{n:N,rt,s}),ritmo('Los mismos, con más ritmo',id,golpes,{n:N,rt,s}),{y:'graba',pr:m}]}};
 const BLK=[
 {n:'Orientarte',x:'Saber dónde estás sin mirar un piano.',l:[
  {id:'filas',n:'Dos filas',s:[
@@ -211,7 +223,14 @@ const BLK=[
 {n:'Tu pieza',x:'De tus dedos a Cripta 64.',l:[
  {id:'pieza',n:'Graba tu primera frase',s:[
   lee('Elige cómo quieres sonar hoy','Cuatro compases sobre un ritmo. Luego los sigues en Cripta 64.',{b:'calma'}),
-  {y:'graba'}]}]}
+  {y:'graba'}]}]},
+{n:'Canciones',x:'Sus acordes, y luego en tu ritmo.',l:[
+ cancion('c_zom','Zombie','The Cranberries',['Am','Am','F','F','C','C','G','G'],[0,6,10],'Cuatro acordes para toda la canción','Siempre la misma vuelta. Lo que cambia son las capas.','rhodes'),
+ cancion('c_mad','Mad World','versión de Gary Jules',['Am','Am','C','C','G','G','D','D'],[0,8],'Empieza oscura y se abre','Un acorde menor y tres mayores. El nuevo es Re, con Fa#.','rhodes'),
+ cancion('c_swe','Sweet Dreams','Eurythmics',['Am','Am','F','E','Am','Am','F','E'],[0,4,8,12],'El Sol# empuja','Mi mayor lleva Sol#, que pide volver a La.','roto'),
+ cancion('c_cre','Creep','Radiohead',['G','G','B','B','C','C','Cm','Cm'],[0,6,8],'De mayor a menor con un dedo','Do pasa a Do menor bajando solo Mi a Re#. Escucha el final.','rhodes'),
+ cancion('c_luc','Get Lucky','Daft Punk',['Am','Am','C','C','Em','Em','D','D'],[0,3,6,10],'El bucle no cambia','Cuatro acordes sin parar. La gracia está en el golpe.','rhodes'),
+ cancion('c_bli','Blinding Lights','The Weeknd',['Am','Am','Em','Em','G','G','D','D'],[0,8],'Corre por abajo, flota por arriba','La batería va a 171. Tus acordes, muy despacio.','pad')]}
 ];
 /* ---------- sonido ---------- */
 let C,out,rev,nz,dist;
@@ -247,7 +266,7 @@ function seqStart(id,o={}){
   const q=SQ={id,L,bus,sd:15/(L.bpm*(o.vel||1)),n:0,t:C.currentTime+.12,on:o.on,rt:o.rt||[33,33,29,29],mb:o.mb,pre:o.pre||0,log:[]};
   q.t0=q.t;const tick=()=>{while(q.t<C.currentTime+.14){const s=q.n-q.pre,i=((s%16)+16)%16,sw=i%2?(L.sw||0)*q.sd*.5:0,t=q.t+sw;
       if(s<0){if(i%4===0)DR.x(t,i?0.5:1,bus)}else{for(const k of['k','c','h','o']){const c=L[k]&&L[k][i];if(c&&c!=='.')DR[k](t,c==='x'?1:.4,bus)}
-        if(L.b&&!q.mb&&L.b.includes(i)){let m=q.rt[(s>>4)%q.rt.length];if(L.fix)m=33;DR.b(t,m,q.sd*(L.b.length<5?4:1.3),bus)}}
+        if(L.b&&!q.mb&&L.b.includes(i)){let m=q.rt[(s>>4)%q.rt.length];if(Array.isArray(m))m=m[i>>3];else if(L.fix)m=33;DR.b(t,m,q.sd*(L.b.length<5?4:1.3),bus)}}
       if(q.on)q.on(s,t);q.log.push([s,t]);if(q.log.length>40)q.log.shift();q.n++;q.t+=q.sd}};tick();q.iv=setInterval(tick,25);return q}
 function seqStop(){if(!SQ)return;clearInterval(SQ.iv);const b=SQ.bus;b.gain.setTargetAtTime(0,C.currentTime,.02);setTimeout(()=>b.disconnect(),200);SQ=null}
 const seqPos=()=>{if(!SQ)return null;let p=null;for(const[s,t]of SQ.log)if(t<=C.currentTime)p=s;return p};
@@ -255,7 +274,7 @@ const seqPos=()=>{if(!SQ)return null;let p=null;for(const[s,t]of SQ.log)if(t<=C.
 const $=i=>document.getElementById(i),KEY='tendon:v1';
 let ST={done:{},pc:{},nom:1,snd:'campana',ult:''};try{ST=Object.assign(ST,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
-const NOM=['Do','Do#','Re','Re#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si'],nom=m=>NOM[((m%12)+12)%12],ING=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],ing=m=>ING[((m%12)+12)%12],ACI={'La menor':'Am','Fa':'F','Do':'C','Sol':'G','La menor con séptima':'Am7','Fa con séptima':'Fmaj7','Fa, sin saltar':'F'},UP=[1,3,6,8,10],arr=m=>UP.includes(m%12);
+const NOM=['Do','Do#','Re','Re#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si'],nom=m=>NOM[((m%12)+12)%12],ING=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],ing=m=>ING[((m%12)+12)%12],ACI={'La menor':'Am','Fa':'F','Do':'C','Sol':'G','La menor con séptima':'Am7','Fa con séptima':'Fmaj7','Fa, sin saltar':'F','Re':'D','Mi':'E','Mi menor':'Em','Si':'B','Do menor':'Cm'},UP=[1,3,6,8,10],arr=m=>UP.includes(m%12);
 const ALL=BLK.flatMap((b,i)=>b.l.map(l=>({...l,b:i})));
 const wide=matchMedia('(orientation:landscape) and (max-height:560px)');
 let vista='tocar',lec=null,pi=0,E=null,tv=0;   // E: ejercicio en marcha
@@ -331,22 +350,22 @@ const P={
      if(p>=N-4){/* la próxima tecla se enciende un tiempo antes */const lp=((p+1)%N+N)%N;let best=null;for(const[q,k]of ev){const d=((q-p%N+N)%N);if((d<=(N>32?6:3))&&(!best||d<best[0]))best=[d,k]}const ya=new Set(best?best[1]:[]);for(const m in KS){const go=ya.has(+m)&&p<N*(1+vu)-1;KS[m].classList.toggle('go',go&&!KS[m].classList.contains('ok'))}}}raf=requestAnimationFrame(futuro)};futuro();
    const fin=()=>{seqStop();cancelAnimationFrame(raf);luces();soltar();const tot=T.length,pc=ac/tot,md=dif.length?dif.reduce((a,b)=>a+b,0)/dif.length*1e3:0;E={snd:s.s};$('tira').hidden=true;$('lt').textContent=`${ac} de ${tot}`;$('lx').textContent=(pc>=.6?(pc>.9?'Clavado.':'Bien.'):'Primero el sitio, luego la velocidad.')+(dif.length>3&&Math.abs(md)>35?` Vas ${Math.round(Math.abs(md))} ms ${md>0?'tarde':'pronto'}.`:'');haz(pc>=.6?'Pulsa Seguir, o repite.':'Pulsa Otra vez, o Más lento.');if(pc>=.6)$('dev').classList.add('bien');bt('b1','Seguir',sig,{pri:pc>=.6});bt('b2','Otra vez',()=>{$('dev').classList.remove('bien');go()},{pri:pc<.6});bt('b3',vel===1?(pc<.6?'Más lento':''):'A su tempo',()=>{$('dev').classList.remove('bien');vel=vel===1?.7:1;ini()})};
   };ini()},
- graba(s,A,pg){const em=[['Vacío','vacio','campana'],['Melancolía','melan','roto'],['Caos','caos','metal'],['Calma','calma','pad']];let el=null;
-  const menu=()=>{limpia();lcd({a:A,t:'¿Cómo quieres sonar hoy?',h:'Elige uno.',pg,b:em.map(x=>[x[0],()=>{el=x;prep()}])});bt('b1','');bt('b2','');bt('b3','')};
-  const prep=()=>{limpia();lcd({a:el[0],t:'Cuatro compases',x:'Dos en La menor y dos en Fa.',h:'Pulsa Grabar, espera a que cuente cuatro y toca.',pg});luces(el[1]==='caos'?[57,58,64]:AM,'cs');E={snd:el[2]};bt('b2','Grabar',rec,{pri:1});bt('b1','Cambiar',menu);bt('b3','')};
-  const rec=()=>{const N=[],ab={};const mio=E={snd:el[2],on(m,t){ab[m]=t},off(m){if(ab[m]!==undefined){N.push([m,ab[m],C.currentTime]);delete ab[m]}}};let t0;$('lt').textContent='Cuenta';$('lx').textContent='';haz('Toca las teclas marcadas cuando ponga Grabando.');luces(el[1]==='caos'?[57,58,64]:AM,'cs');
-   seqStart(el[1],{pre:16,vol:.75,on(p,t){if(p===0)t0=t;if(p===64)setTimeout(()=>E===mio&&fin(),Math.max(0,(t-C.currentTime)*1e3))}});bt('b2','Parar',prep);bt('b1','');
-   const v=()=>{if(E!==mio||!SQ)return;const p=seqPos();if(p!==null){$('lt').textContent=p<0?'Cuenta: '+(5+Math.floor(p/4)):'Grabando  '+(Math.min(3,p>>4)+1)+' de 4';if(p===32&&el[1]!=='caos')luces(FM.concat(65),'cs')}raf=requestAnimationFrame(v)};v();
+ graba(s,A,pg){const em=[['Vacío','vacio','campana'],['Melancolía','melan','roto'],['Caos','caos','metal'],['Calma','calma','pad']];let el=null;const pr=s.pr,rt=pr&&[0,1,2,3].map(b=>[pr[b*2][2],pr[b*2+1][2]]),ac=h=>{const a=pr[h&7];return a[0]+` (${ACI[a[0]]})`},gu=h=>{luces();luces(pr[h&7][1],'go')};
+  const menu=()=>{limpia();lcd({a:A,t:pr?'Ahora, en tu ritmo':'¿Cómo quieres sonar hoy?',h:pr?'Elige la emoción.':'Elige uno.',pg,b:em.map(x=>[x[0],()=>{el=x;prep()}])});bt('b1','');bt('b2','');bt('b3','')};
+  const prep=()=>{limpia();lcd({a:el[0],t:'Cuatro compases',x:pr?pr.map((_,i)=>i&&pr[i]===pr[i-1]?'':pr[i][0]).filter(Boolean).join(', '):'Dos en La menor y dos en Fa.',h:pr?'Pulsa Grabar y toca cada acorde cuando se ilumine.':'Pulsa Grabar, espera a que cuente cuatro y toca.',pg});if(pr)gu(0);else luces(el[1]==='caos'?[57,58,64]:AM,'cs');E={snd:el[2]};bt('b2','Grabar',rec,{pri:1});bt('b1','Cambiar',menu);bt('b3','')};
+  const rec=()=>{const N=[],ab={};const mio=E={snd:el[2],on(m,t){ab[m]=t},off(m){if(ab[m]!==undefined){N.push([m,ab[m],C.currentTime]);delete ab[m]}}};let t0;$('lt').textContent='Cuenta';$('lx').textContent='';haz(pr?'Prepárate. Todavía no toques.':'Toca las teclas marcadas cuando ponga Grabando.');let hh=-1;if(pr)gu(0);else luces(el[1]==='caos'?[57,58,64]:AM,'cs');
+   seqStart(el[1],{pre:16,vol:.75,rt,on(p,t){if(p===0)t0=t;if(p===64)setTimeout(()=>E===mio&&fin(),Math.max(0,(t-C.currentTime)*1e3))}});bt('b2','Parar',prep);bt('b1','');
+   const v=()=>{if(E!==mio||!SQ)return;const p=seqPos();if(p!==null){$('lt').textContent=p<0?'Cuenta: '+(5+Math.floor(p/4)):'Grabando  '+(Math.min(3,p>>4)+1)+' de 4';if(pr){const h=Math.min(7,Math.max(0,p+2)>>3);if(p>=0){$('lt').textContent=ac(Math.min(7,p>>3));$('lx').textContent='Grabando, compás '+(Math.min(3,p>>4)+1)+' de 4';haz('Toca el acorde iluminado.')}if(h!==hh){if(hh<0||pr[h]!==pr[hh])gu(h);hh=h}}else if(p===32&&el[1]!=='caos')luces(FM.concat(65),'cs')}raf=requestAnimationFrame(v)};v();
    const fin=()=>{soltar();const sd=SQ.sd,lat=C.outputLatency||C.baseLatency||0;seqStop();cancelAnimationFrame(raf);luces();const G={};N.forEach(([m,a])=>{const q=Math.round((a-lat-t0)/sd);if(q>=0&&q<64)(G[q]=G[q]||new Set).add(m)});const P0=Object.entries(G).map(([q,x])=>[+q,[...x].slice(0,4)]);E={snd:el[2]};
     if(!P0.length){lcd({a:A,t:'No has tocado nada',h:'Pulsa Otra vez y toca las teclas marcadas.',pg});bt('b1','Cambiar',menu);bt('b2','Otra vez',prep,{pri:1});return}
-    const cod=codigo(el[1],P0,el[2]);lcd({a:el[0],t:'Tu primera frase',x:`${P0.length} golpes de dedo, ajustados a los pasos de Cripta.`,h:'Pulsa Escuchar. Si te gusta, cópiala para Cripta.',pg});ST.done[lec.id]=1;ST.cod=cod;save();
-    const oir=()=>{if(SQ){seqStop();bt('b2','Escuchar',oir);return}seqStart(el[1],{vol:.75,on(p,t){const h=P0.find(x=>x[0]===p%64);if(h)h[1].forEach(m=>{voz(el[2],m,t,.9,.45);if(KS[m]){setTimeout(()=>KS[m].classList.add('dn'),Math.max(0,(t-C.currentTime)*1e3));setTimeout(()=>KS[m].classList.remove('dn'),Math.max(0,(t-C.currentTime)*1e3)+160)}})}});bt('b2','Parar',oir)};
+    const cod=codigo(el[1],P0,el[2],pr);lcd({a:el[0],t:pr?'Tu versión':'Tu primera frase',x:`${P0.length} golpes de dedo, ajustados a los pasos de Cripta.`,h:pr?'Pulsa Escuchar. Para seguir, la flecha de arriba.':'Pulsa Escuchar. Si te gusta, cópiala para Cripta.',pg});ST.done[lec.id]=1;ST.cod=cod;save();
+    const oir=()=>{if(SQ){seqStop();bt('b2','Escuchar',oir);return}seqStart(el[1],{vol:.75,rt,on(p,t){const h=P0.find(x=>x[0]===p%64);if(h)h[1].forEach(m=>{voz(el[2],m,t,.9,.45);if(KS[m]){setTimeout(()=>KS[m].classList.add('dn'),Math.max(0,(t-C.currentTime)*1e3));setTimeout(()=>KS[m].classList.remove('dn'),Math.max(0,(t-C.currentTime)*1e3)+160)}})}});bt('b2','Parar',oir)};
     bt('b2','Escuchar',oir);bt('b3','Otra vez',prep);bt('b1','Copiar para Cripta',()=>copia(cod),{pri:1})}};menu()}
 };
 function tira(s,ev,p,yo){const el=$('tira');el.hidden=false;const N=s.n;if(+el.dataset.n!==N||el.dataset.k!==s.t){el.dataset.n=N;el.dataset.k=s.t;el.style.setProperty('--n',N);el.innerHTML=Array.from({length:N},(_,i)=>{const e=ev.find(x=>x[0]===i);return`<i class="${i%16===0?'c ':''}${i%4===0?'t ':''}${e?'x':''}"></i>`}).join('')}
   [...el.children].forEach((c,i)=>c.classList.toggle('p',i===p));el.classList.toggle('yo',!!yo)}
 /* el mismo código que lee Cripta 64 en Proyecto, Este patrón */
-function codigo(id,notas,snd){const L=LOOPS[id],t=Array.from({length:8},()=>[]),tr={k:0,c:2,h:4,o:5};for(let i=0;i<64;i++){const j=i%16;for(const k in tr){const c=L[k]&&L[k][j];if(c&&c!=='.')t[tr[k]].push([i,1,c==='x'?100:40,[]])}if(L.b&&L.b.includes(j))t[1].push([i,1,90,[L.fix||i<32?33:29]])}
+function codigo(id,notas,snd,pr){const L=LOOPS[id],t=Array.from({length:8},()=>[]),tr={k:0,c:2,h:4,o:5};for(let i=0;i<64;i++){const j=i%16;for(const k in tr){const c=L[k]&&L[k][j];if(c&&c!=='.')t[tr[k]].push([i,1,c==='x'?100:40,[]])}if(L.b&&L.b.includes(j))t[1].push([i,1,90,[pr?pr[i>>3][2]:L.fix||i<32?33:29]])}
   notas.sort((a,b)=>a[0]-b[0]).forEach(([q,l])=>t[7].push([q,1,90,l]));const d=id==='calma';
   return'CRIPTA:'+btoa(JSON.stringify({b:L.bpm,w:Math.round((L.sw||0)*100),r:9,c:id==='caos'?'Frigia':'Menor',s:[...(d?['kdnb','breese','sdnb','chouse','hdnb','odnb']:['krumble','bacid','stech','chouse','h909','o909']),'ptoml',snd==='pad'?'ypad':snd==='metal'?'yhoover':'yfm'],n:64,t}))}
 async function copia(x){try{await navigator.clipboard.writeText(x);aviso('Copiado. En Cripta: Proyecto, pégalo en «Este patrón» y pulsa Cargar código.')}catch(e){const t=document.createElement('textarea');t.value=x;t.className='cod';t.readOnly=true;$('lx').textContent='No he podido copiarlo solo. Mantén pulsado el código y cópialo:';$('ops').innerHTML='';$('ops').append(t);t.select()}}
